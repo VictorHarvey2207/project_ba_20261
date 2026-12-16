@@ -1,0 +1,1140 @@
+[
+  {
+    "id": "T001",
+    "module": 1,
+    "week": 1,
+    "owner": "M2",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R01",
+    "task": "Chốt business brief và scope",
+    "deps": [],
+    "output": "docs/business_understanding.md",
+    "acceptance": "Target USD, Ames lịch sử, stakeholders, decision time, in/out scope, câu hỏi thầy; nhóm duyệt",
+    "hours": 4,
+    "downstream": [
+      "T002",
+      "T005",
+      "T006",
+      "T007"
+    ]
+  },
+  {
+    "id": "T002",
+    "module": 1,
+    "week": 1,
+    "owner": "M2",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R01",
+    "task": "KPI tree và business cost",
+    "deps": [
+      "T001"
+    ],
+    "output": "docs/kpi_cost.md",
+    "acceptance": "Định nghĩa/formula, baseline, ngưỡng dự kiến, over/under cost scenario, owner; không claim tác động thực",
+    "hours": 4,
+    "downstream": [
+      "T008"
+    ]
+  },
+  {
+    "id": "T003",
+    "module": 1,
+    "week": 1,
+    "owner": "M5",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R12",
+    "task": "Thiết lập repo và quy tắc agent",
+    "deps": [],
+    "output": "README.md; AGENTS.md; repo",
+    "acceptance": "5 thành viên có quyền; branch/PR, AI policy xác nhận hoặc ghi blocker; không secret",
+    "hours": 4,
+    "downstream": [
+      "T008",
+      "T034"
+    ]
+  },
+  {
+    "id": "T004",
+    "module": 1,
+    "week": 1,
+    "owner": "M1",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R02",
+    "task": "Tải và kiểm kê Kaggle",
+    "deps": [],
+    "output": "data/raw/; docs/raw_manifest.md",
+    "acceptance": "Nguồn/điều khoản, schema, grain, hash, số dòng, test.csv không nhãn; raw immutable",
+    "hours": 4,
+    "downstream": [
+      "T005",
+      "T006"
+    ]
+  },
+  {
+    "id": "T005",
+    "module": 1,
+    "week": 1,
+    "owner": "M1",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R03",
+    "task": "Chốt dictionary và synthetic logic",
+    "deps": [
+      "T001",
+      "T004"
+    ],
+    "output": "docs/data_dictionary.xlsx",
+    "acceptance": "Đủ 7 fields, type/unit/range/logic, provenance, availability; không SalePrice dependency",
+    "hours": 6,
+    "downstream": [
+      "T007",
+      "T009",
+      "T010"
+    ]
+  },
+  {
+    "id": "T006",
+    "module": 1,
+    "week": 1,
+    "owner": "M4",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R07",
+    "task": "Thiết kế split và evaluation protocol",
+    "deps": [
+      "T001",
+      "T004"
+    ],
+    "output": "docs/evaluation_protocol.md",
+    "acceptance": "Reserve replay theo thời gian; train/cal/test disjoint; CV metric, seed, criteria, mask holdout labels",
+    "hours": 5,
+    "downstream": [
+      "T008",
+      "T009",
+      "T010",
+      "T012"
+    ]
+  },
+  {
+    "id": "T007",
+    "module": 1,
+    "week": 1,
+    "owner": "M5",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R09",
+    "task": "Chốt input schema và API contract",
+    "deps": [
+      "T001",
+      "T005"
+    ],
+    "output": "docs/api_contract.md",
+    "acceptance": "Types/units, reference period, optional/default, error, response interval/version; ký duyệt M3/M5",
+    "hours": 5,
+    "downstream": [
+      "T008",
+      "T020",
+      "T034",
+      "T040"
+    ]
+  },
+  {
+    "id": "T008",
+    "module": 1,
+    "week": 1,
+    "owner": "M2",
+    "reviewer": "M5",
+    "priority": "Must",
+    "requirement": "R01;R12",
+    "task": "Kickoff gate G0",
+    "deps": [
+      "T002",
+      "T003",
+      "T007",
+      "T006"
+    ],
+    "output": "docs/kickoff_decisions.md",
+    "acceptance": "Roles, dates pending, AI policy, scope/contract; M4 protocol T006 được xác nhận thêm",
+    "hours": 2,
+    "downstream": [
+      "T009",
+      "T010",
+      "T034"
+    ]
+  },
+  {
+    "id": "T009",
+    "module": 1,
+    "week": 2,
+    "owner": "M1",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R03",
+    "task": "Tự viết generator property context",
+    "deps": [
+      "T005",
+      "T006",
+      "T008"
+    ],
+    "output": "src/generate_synthetic.py; data/synthetic/property_context.csv",
+    "acceptance": "Deterministic by Id/seed; distances + renovation + DOM hợp lý; không label",
+    "hours": 7,
+    "downstream": [
+      "T011"
+    ]
+  },
+  {
+    "id": "T010",
+    "module": 1,
+    "week": 2,
+    "owner": "M1",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R03",
+    "task": "Tự viết generator market context",
+    "deps": [
+      "T005",
+      "T006",
+      "T008"
+    ],
+    "output": "data/synthetic/market_context.csv",
+    "acceptance": "Unique month, bounded smooth rate, prior-month availability; documented assumptions",
+    "hours": 4,
+    "downstream": [
+      "T011"
+    ]
+  },
+  {
+    "id": "T011",
+    "module": 1,
+    "week": 2,
+    "owner": "M1",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R02;R03",
+    "task": "Merge và QA dữ liệu",
+    "deps": [
+      "T009",
+      "T010"
+    ],
+    "output": "data/processed/merged_data.csv; reports/merge_qc.md",
+    "acceptance": "Join 1:1 Id và N:1 month; giữ row count, no label edits, key/range/seed checks",
+    "hours": 5,
+    "downstream": [
+      "T012"
+    ]
+  },
+  {
+    "id": "T012",
+    "module": 1,
+    "week": 2,
+    "owner": "M4",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R07",
+    "task": "Khóa split manifest và label access",
+    "deps": [
+      "T006",
+      "T011"
+    ],
+    "output": "data/processed/split_manifest.csv",
+    "acceptance": "All labeled IDs disjoint/exhaustive, replay chronological, counts/hash; mask heldout labels",
+    "hours": 4,
+    "downstream": [
+      "T013",
+      "T019",
+      "T024",
+      "T040"
+    ]
+  },
+  {
+    "id": "T013",
+    "module": 2,
+    "week": 2,
+    "owner": "M2",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R04",
+    "task": "EDA inventory và quality profile",
+    "deps": [
+      "T012"
+    ],
+    "output": "notebooks/02_eda.ipynb; reports/quality_scorecard.md",
+    "acceptance": "7 quality dimensions, missing/duplicates/ranges; target-dependent EDA train only",
+    "hours": 4,
+    "downstream": [
+      "T014",
+      "T015",
+      "T017"
+    ]
+  },
+  {
+    "id": "T014",
+    "module": 2,
+    "week": 2,
+    "owner": "M2",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R04",
+    "task": "Univariate và phân phối giá",
+    "deps": [
+      "T013"
+    ],
+    "output": "reports/figures/; EDA notebook",
+    "acceptance": "Histogram/boxplot, stats, skew, outliers, sample counts, insight",
+    "hours": 4,
+    "downstream": [
+      "T016"
+    ]
+  },
+  {
+    "id": "T015",
+    "module": 2,
+    "week": 2,
+    "owner": "M2",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R04",
+    "task": "Segment và bivariate EDA",
+    "deps": [
+      "T013"
+    ],
+    "output": "reports/figures/; EDA notebook",
+    "acceptance": "Neighborhood/type/age, area/quality/amenity vs price; counts và limitations",
+    "hours": 6,
+    "downstream": [
+      "T016"
+    ]
+  },
+  {
+    "id": "T016",
+    "module": 2,
+    "week": 2,
+    "owner": "M2",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R04",
+    "task": "Correlation và collinearity review",
+    "deps": [
+      "T014",
+      "T015"
+    ],
+    "output": "reports/eda_findings.md",
+    "acceptance": "Correlation heatmap, candidate redundancy, 3–5 evidence-backed findings; không causal claim",
+    "hours": 4,
+    "downstream": [
+      "T017",
+      "T019",
+      "T020",
+      "T039",
+      "T049"
+    ]
+  },
+  {
+    "id": "T017",
+    "module": 3,
+    "week": 3,
+    "owner": "M1",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R05",
+    "task": "Định nghĩa cleaning rules",
+    "deps": [
+      "T013",
+      "T016"
+    ],
+    "output": "docs/cleaning_rules.md",
+    "acceptance": "Structural NA vs unknown; invalid year/area, duplicates, outlier reason; learned rules train-only",
+    "hours": 5,
+    "downstream": [
+      "T018"
+    ]
+  },
+  {
+    "id": "T018",
+    "module": 3,
+    "week": 3,
+    "owner": "M1",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R05",
+    "task": "Tự viết cleaning pipeline và audit",
+    "deps": [
+      "T017"
+    ],
+    "output": "src/clean_data.py; notebooks/03_cleaning.ipynb; docs/cleaning_audit_log.csv",
+    "acceptance": "Raw unchanged; deterministic rules; before/after counts/missingness; không xóa giá cao vô cớ",
+    "hours": 7,
+    "downstream": [
+      "T019"
+    ]
+  },
+  {
+    "id": "T019",
+    "module": 3,
+    "week": 3,
+    "owner": "M1",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R05",
+    "task": "QA cleaned data và gate G1",
+    "deps": [
+      "T018",
+      "T016",
+      "T012"
+    ],
+    "output": "data/processed/clean_data.csv; reports/g1_review.md",
+    "acceptance": "Split keys giữ nguyên hoặc documented exclusions; data dictionary đủ; learned imputation chưa fit ngoài folds",
+    "hours": 4,
+    "downstream": [
+      "T021",
+      "T050"
+    ]
+  },
+  {
+    "id": "T020",
+    "module": 4,
+    "week": 3,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R06",
+    "task": "Feature availability/leakage matrix",
+    "deps": [
+      "T007",
+      "T016"
+    ],
+    "output": "docs/feature_dictionary.md",
+    "acceptance": "Id, SalePrice, PricePerSqm, final DOM excluded; time availability & formula đầy đủ",
+    "hours": 4,
+    "downstream": [
+      "T021"
+    ]
+  },
+  {
+    "id": "T021",
+    "module": 4,
+    "week": 4,
+    "owner": "M3",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R06",
+    "task": "Tự viết derived features",
+    "deps": [
+      "T019",
+      "T020"
+    ],
+    "output": "src/feature_engineering.py; notebooks/04_features.ipynb",
+    "acceptance": "Age/remodel/area/bath/flags/amenity; price per m² chỉ EDA; test units và invalid years",
+    "hours": 6,
+    "downstream": [
+      "T022"
+    ]
+  },
+  {
+    "id": "T022",
+    "module": 4,
+    "week": 4,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R06",
+    "task": "Preprocessing pipeline",
+    "deps": [
+      "T021"
+    ],
+    "output": "src/preprocessing.py",
+    "acceptance": "Imputation/encoding/scaling per fold; unknown handling; same raw schema training/inference",
+    "hours": 7,
+    "downstream": [
+      "T023"
+    ]
+  },
+  {
+    "id": "T023",
+    "module": 4,
+    "week": 4,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R06",
+    "task": "Feature selection và VIF",
+    "deps": [
+      "T022"
+    ],
+    "output": "reports/feature_selection.md",
+    "acceptance": "Train-fold only; compare redundancy/VIF and selection; explain drops; log-target approach",
+    "hours": 5,
+    "downstream": [
+      "T024"
+    ]
+  },
+  {
+    "id": "T024",
+    "module": 4,
+    "week": 4,
+    "owner": "M4",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R06;R07",
+    "task": "Leakage audit và test pipeline",
+    "deps": [
+      "T023",
+      "T012"
+    ],
+    "output": "tests/test_preprocessing.py; reports/leakage_review.md",
+    "acceptance": "Fold boundaries, no target proxy, parity, missing/unknown/units tests; reviewer verified",
+    "hours": 5,
+    "downstream": [
+      "T025"
+    ]
+  },
+  {
+    "id": "T025",
+    "module": 5,
+    "week": 4,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R07",
+    "task": "Median baseline và shared folds",
+    "deps": [
+      "T024"
+    ],
+    "output": "notebooks/05_training.ipynb; reports/baseline.csv",
+    "acceptance": "Training median per fold, identical folds and USD metrics; mean/std",
+    "hours": 3,
+    "downstream": [
+      "T026",
+      "T027"
+    ]
+  },
+  {
+    "id": "T026",
+    "module": 5,
+    "week": 5,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R07",
+    "task": "Train Linear/Ridge/Lasso",
+    "deps": [
+      "T025"
+    ],
+    "output": "src/train.py; reports/linear_cv.csv",
+    "acceptance": "Three models with fold preprocessing, tune on train; 4 metrics mean/std",
+    "hours": 6,
+    "downstream": [
+      "T028",
+      "T029"
+    ]
+  },
+  {
+    "id": "T027",
+    "module": 5,
+    "week": 5,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R07",
+    "task": "Train RF và boosting",
+    "deps": [
+      "T025"
+    ],
+    "output": "src/train.py; reports/tree_cv.csv",
+    "acceptance": "RF and XGBoost or LightGBM; controlled search, same folds, record hyperparams",
+    "hours": 7,
+    "downstream": [
+      "T028",
+      "T029"
+    ]
+  },
+  {
+    "id": "T028",
+    "module": 5,
+    "week": 5,
+    "owner": "M4",
+    "reviewer": "M2",
+    "priority": "Should",
+    "requirement": "R07",
+    "task": "Ablation real vs synthetic vs engineered",
+    "deps": [
+      "T026",
+      "T027"
+    ],
+    "output": "reports/ablation.csv",
+    "acceptance": "A/B/C same folds; isolate effects; no claim synthetic causal; report if no lift",
+    "hours": 5,
+    "downstream": []
+  },
+  {
+    "id": "T029",
+    "module": 5,
+    "week": 5,
+    "owner": "M4",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R07",
+    "task": "So sánh và chọn model",
+    "deps": [
+      "T026",
+      "T027"
+    ],
+    "output": "reports/model_comparison.csv; docs/model_selection.md",
+    "acceptance": "CV 4 metrics mean/std, cost/criteria, chosen model and rationale before test",
+    "hours": 4,
+    "downstream": [
+      "T030"
+    ]
+  },
+  {
+    "id": "T030",
+    "module": 5,
+    "week": 5,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R07",
+    "task": "Fit và đóng gói final pipeline",
+    "deps": [
+      "T029"
+    ],
+    "output": "models/model_pipeline.joblib; models/model_metadata.json",
+    "acceptance": "Fit train only; artifact/version/schema/seed/dependency hash; parity test",
+    "hours": 4,
+    "downstream": [
+      "T031"
+    ]
+  },
+  {
+    "id": "T031",
+    "module": 5,
+    "week": 5,
+    "owner": "M4",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R08",
+    "task": "Calibrate prediction interval",
+    "deps": [
+      "T030"
+    ],
+    "output": "models/interval_calibration.json",
+    "acceptance": "Separate calibration, conformal finite-sample quantile, 90% target, no test tuning",
+    "hours": 4,
+    "downstream": [
+      "T032"
+    ]
+  },
+  {
+    "id": "T032",
+    "module": 5,
+    "week": 5,
+    "owner": "M4",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R07;R08",
+    "task": "Locked test và residual analysis",
+    "deps": [
+      "T031"
+    ],
+    "output": "notebooks/06_evaluation.ipynb; reports/final_evaluation.md",
+    "acceptance": "4 USD metrics, coverage/width, residual plots, segments/n, over/under and cost; one test",
+    "hours": 6,
+    "downstream": [
+      "T033",
+      "T049",
+      "T052"
+    ]
+  },
+  {
+    "id": "T033",
+    "module": 5,
+    "week": 5,
+    "owner": "M4",
+    "reviewer": "M5",
+    "priority": "Must",
+    "requirement": "R07;R08",
+    "task": "Model card và gate G2",
+    "deps": [
+      "T032"
+    ],
+    "output": "docs/model_card.md; reports/g2_review.md",
+    "acceptance": "Evidence, KPI gaps, caveats, version match; demo-only approval if criteria unmet",
+    "hours": 3,
+    "downstream": [
+      "T037",
+      "T043",
+      "T051"
+    ]
+  },
+  {
+    "id": "T034",
+    "module": 6,
+    "week": 2,
+    "owner": "M5",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R09",
+    "task": "API/UI skeleton design và local smoke plan",
+    "deps": [
+      "T007",
+      "T003",
+      "T008"
+    ],
+    "output": "docs/app_wireframe.md; docs/api_test_plan.md",
+    "acceptance": "Request/response fixtures marked fake; health/predict, UI fields; no hardcoded production outputs",
+    "hours": 5,
+    "downstream": [
+      "T035",
+      "T036"
+    ]
+  },
+  {
+    "id": "T035",
+    "module": 6,
+    "week": 3,
+    "owner": "M5",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R09",
+    "task": "Thử host free tier và storage strategy",
+    "deps": [
+      "T034"
+    ],
+    "output": "docs/deploy_plan.md",
+    "acceptance": "Verify current quotas, URL access, cold start, log persistence/export, fallback",
+    "hours": 4,
+    "downstream": [
+      "T036",
+      "T042"
+    ]
+  },
+  {
+    "id": "T036",
+    "module": 6,
+    "week": 4,
+    "owner": "M3",
+    "reviewer": "M5",
+    "priority": "Must",
+    "requirement": "R09",
+    "task": "Tự viết API validation và frontend form",
+    "deps": [
+      "T034",
+      "T035"
+    ],
+    "output": "api/schemas.py; app/Home.py",
+    "acceptance": "Valid/invalid cases, unit mapping, historical caveat; no SalePrice input",
+    "hours": 7,
+    "downstream": [
+      "T037"
+    ]
+  },
+  {
+    "id": "T037",
+    "module": 6,
+    "week": 6,
+    "owner": "M5",
+    "reviewer": "M3",
+    "priority": "Must",
+    "requirement": "R09",
+    "task": "Tích hợp model vào API",
+    "deps": [
+      "T033",
+      "T036"
+    ],
+    "output": "api/main.py",
+    "acceptance": "Load same version artifact, health/predict; interval not fixed; tests valid/invalid payload",
+    "hours": 6,
+    "downstream": [
+      "T038",
+      "T041"
+    ]
+  },
+  {
+    "id": "T038",
+    "module": 6,
+    "week": 6,
+    "owner": "M5",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R09",
+    "task": "Kết nối Streamlit với API",
+    "deps": [
+      "T037"
+    ],
+    "output": "app/Home.py",
+    "acceptance": "Actual HTTP calls, error states, estimated price/interval/version, consistent units",
+    "hours": 5,
+    "downstream": [
+      "T039",
+      "T042"
+    ]
+  },
+  {
+    "id": "T039",
+    "module": 6,
+    "week": 6,
+    "owner": "M2",
+    "reviewer": "M5",
+    "priority": "Should",
+    "requirement": "R11",
+    "task": "Market Insights và pricing advisory",
+    "deps": [
+      "T016",
+      "T038"
+    ],
+    "output": "app/pages/; reports/insights.md",
+    "acceptance": "Historical charts; asking price comparison and caveats; optional separate page",
+    "hours": 4,
+    "downstream": []
+  },
+  {
+    "id": "T040",
+    "module": 7,
+    "week": 5,
+    "owner": "M5",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R10",
+    "task": "Thiết kế log và feedback contract",
+    "deps": [
+      "T007",
+      "T012"
+    ],
+    "output": "docs/log_schema.md",
+    "acceptance": "Prediction ID, inputs, version, timestamp, interval; label match/reveal, no PII",
+    "hours": 4,
+    "downstream": [
+      "T041",
+      "T043"
+    ]
+  },
+  {
+    "id": "T041",
+    "module": 7,
+    "week": 6,
+    "owner": "M5",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R10",
+    "task": "Tự viết logging + feedback ingestion",
+    "deps": [
+      "T037",
+      "T040"
+    ],
+    "output": "src/monitor.py; data/monitoring/",
+    "acceptance": "Valid request logged, delayed feedback joins by ID; duplicates/invalid separated",
+    "hours": 5,
+    "downstream": [
+      "T042"
+    ]
+  },
+  {
+    "id": "T042",
+    "module": 6,
+    "week": 6,
+    "owner": "M5",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R09",
+    "task": "Cloud deployment + external smoke",
+    "deps": [
+      "T038",
+      "T041",
+      "T035"
+    ],
+    "output": "docs/deployment.md; reports/smoke_test.md",
+    "acceptance": "Actual API and UI links checked externally; cold start/restart caveat; export logs",
+    "hours": 6,
+    "downstream": [
+      "T044",
+      "T048"
+    ]
+  },
+  {
+    "id": "T043",
+    "module": 7,
+    "week": 6,
+    "owner": "M4",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R10",
+    "task": "Thiết kế replay batches và baseline",
+    "deps": [
+      "T033",
+      "T040"
+    ],
+    "output": "data/monitoring/replay_manifest.csv; docs/retraining_policy.md",
+    "acceptance": "Reserved IDs; normal/shift scenario; keep real x/y paired; labels hidden until predictions",
+    "hours": 5,
+    "downstream": [
+      "T044"
+    ]
+  },
+  {
+    "id": "T044",
+    "module": 7,
+    "week": 7,
+    "owner": "M1",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R10",
+    "task": "Run deployed replay và delayed feedback",
+    "deps": [
+      "T042",
+      "T043"
+    ],
+    "output": "data/monitoring/prediction_logs.csv; feedback.csv",
+    "acceptance": "Real API predictions logged before reveal; source flags; evidence timestamps/versions",
+    "hours": 5,
+    "downstream": [
+      "T045",
+      "T046"
+    ]
+  },
+  {
+    "id": "T045",
+    "module": 7,
+    "week": 7,
+    "owner": "M5",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R10",
+    "task": "Implement drift monitoring",
+    "deps": [
+      "T044"
+    ],
+    "output": "notebooks/07_monitoring.ipynb; reports/monitoring/drift.html",
+    "acceptance": "Compare training reference vs batches; method bins, n, unknown handling, drift scenario",
+    "hours": 5,
+    "downstream": [
+      "T047"
+    ]
+  },
+  {
+    "id": "T046",
+    "module": 7,
+    "week": 7,
+    "owner": "M4",
+    "reviewer": "M5",
+    "priority": "Must",
+    "requirement": "R10",
+    "task": "Rolling error và coverage monitoring",
+    "deps": [
+      "T044"
+    ],
+    "output": "reports/monitoring/performance.csv",
+    "acceptance": "Matched labels only; rolling n>=50 policy, RMSE/MAE/coverage, missing labels N/A",
+    "hours": 5,
+    "downstream": [
+      "T047"
+    ]
+  },
+  {
+    "id": "T047",
+    "module": 7,
+    "week": 7,
+    "owner": "M5",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R10",
+    "task": "Monitoring report và alert tests",
+    "deps": [
+      "T045",
+      "T046"
+    ],
+    "output": "reports/monitoring/; tests/test_monitoring.py",
+    "acceptance": "Dynamic report, normal/shift, delayed labels, fire/no-fire, trigger logic and limitations",
+    "hours": 5,
+    "downstream": [
+      "T048",
+      "T049"
+    ]
+  },
+  {
+    "id": "T048",
+    "module": 7,
+    "week": 7,
+    "owner": "M5",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R09;R10",
+    "task": "Gate G3 – integrated acceptance",
+    "deps": [
+      "T047",
+      "T042"
+    ],
+    "output": "reports/g3_review.md",
+    "acceptance": "Live links, dynamic monitoring, model version match, reproducibility and known hosting limits",
+    "hours": 3,
+    "downstream": [
+      "T052",
+      "T053"
+    ]
+  },
+  {
+    "id": "T049",
+    "module": 8,
+    "week": 7,
+    "owner": "M2",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R11",
+    "task": "Business recommendations và limitations",
+    "deps": [
+      "T032",
+      "T016",
+      "T047"
+    ],
+    "output": "docs/business_recommendations.md",
+    "acceptance": "Evidence-based pricing rules/drivers; synthetic, historical, bias, uncertainty and drift limits",
+    "hours": 5,
+    "downstream": [
+      "T054"
+    ]
+  },
+  {
+    "id": "T050",
+    "module": 8,
+    "week": 8,
+    "owner": "M1",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R12",
+    "task": "Data evidence pack",
+    "deps": [
+      "T019"
+    ],
+    "output": "reports/data_evidence.md",
+    "acceptance": "Dictionary, raw manifest, synthetic assumptions, EDA & audit linked, no restricted data",
+    "hours": 3,
+    "downstream": [
+      "T054"
+    ]
+  },
+  {
+    "id": "T051",
+    "module": 8,
+    "week": 8,
+    "owner": "M3",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R12",
+    "task": "Model reproducibility evidence pack",
+    "deps": [
+      "T033"
+    ],
+    "output": "reports/model_evidence.md",
+    "acceptance": "Run commands, versions, split/feature/CV and artifact metadata, student authorship",
+    "hours": 3,
+    "downstream": [
+      "T054"
+    ]
+  },
+  {
+    "id": "T052",
+    "module": 8,
+    "week": 8,
+    "owner": "M4",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R12",
+    "task": "Evaluation and monitoring evidence pack",
+    "deps": [
+      "T048",
+      "T032"
+    ],
+    "output": "reports/eval_monitor_evidence.md",
+    "acceptance": "Metrics verified, figures, coverage, alert/replay evidence and caveats",
+    "hours": 3,
+    "downstream": [
+      "T054",
+      "T055"
+    ]
+  },
+  {
+    "id": "T053",
+    "module": 8,
+    "week": 8,
+    "owner": "M5",
+    "reviewer": "M2",
+    "priority": "Must",
+    "requirement": "R12",
+    "task": "Deployment guide và demo backup",
+    "deps": [
+      "T048"
+    ],
+    "output": "docs/deployment.md; reports/demo_recording_link.md",
+    "acceptance": "External links valid, reproducible runbook, backup demo, no secrets",
+    "hours": 3,
+    "downstream": [
+      "T054",
+      "T055"
+    ]
+  },
+  {
+    "id": "T054",
+    "module": 8,
+    "week": 8,
+    "owner": "M2",
+    "reviewer": "M1",
+    "priority": "Must",
+    "requirement": "R11;R12",
+    "task": "Final report PDF",
+    "deps": [
+      "T049",
+      "T050",
+      "T051",
+      "T052",
+      "T053"
+    ],
+    "output": "reports/final_report.pdf",
+    "acceptance": "12 chapter outline; data/model/deployment/monitoring evidence T052/T053 also reviewed; sources and limitations",
+    "hours": 7,
+    "downstream": [
+      "T055"
+    ]
+  },
+  {
+    "id": "T055",
+    "module": 8,
+    "week": 8,
+    "owner": "M2",
+    "reviewer": "M4",
+    "priority": "Must",
+    "requirement": "R12",
+    "task": "Slides và rehearsal",
+    "deps": [
+      "T054",
+      "T052",
+      "T053"
+    ],
+    "output": "reports/presentation.pptx; demo agenda",
+    "acceptance": "All five roles speak; live demo + backup; consistent actual metrics",
+    "hours": 5,
+    "downstream": [
+      "T056"
+    ]
+  },
+  {
+    "id": "T056",
+    "module": 8,
+    "week": 8,
+    "owner": "M2",
+    "reviewer": "M5",
+    "priority": "Must",
+    "requirement": "R12",
+    "task": "Gate G4 – submission QA",
+    "deps": [
+      "T055"
+    ],
+    "output": "README.md; reports/submission_checklist.md",
+    "acceptance": "All Must Done with evidence, GitHub/dictionary/live links/monitoring/PDF/PPTX/demo; review actual deadlines",
+    "hours": 3,
+    "downstream": []
+  }
+]

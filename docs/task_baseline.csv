@@ -1,0 +1,57 @@
+﻿Task ID,Module,Week,Owner,Reviewer,Priority,Requirement,Task,Dependencies,Downstream,Output,Acceptance,Estimated hours
+T001,1,1,M2,M4,Must,R01,Chốt business brief và scope,,T002;T005;T006;T007,docs/business_understanding.md,"Target USD, Ames lịch sử, stakeholders, decision time, in/out scope, câu hỏi thầy; nhóm duyệt",4
+T002,1,1,M2,M1,Must,R01,KPI tree và business cost,T001,T008,docs/kpi_cost.md,"Định nghĩa/formula, baseline, ngưỡng dự kiến, over/under cost scenario, owner; không claim tác động thực",4
+T003,1,1,M5,M2,Must,R12,Thiết lập repo và quy tắc agent,,T008;T034,README.md; AGENTS.md; repo,"5 thành viên có quyền; branch/PR, AI policy xác nhận hoặc ghi blocker; không secret",4
+T004,1,1,M1,M4,Must,R02,Tải và kiểm kê Kaggle,,T005;T006,data/raw/; docs/raw_manifest.md,"Nguồn/điều khoản, schema, grain, hash, số dòng, test.csv không nhãn; raw immutable",4
+T005,1,1,M1,M3,Must,R03,Chốt dictionary và synthetic logic,T001;T004,T007;T009;T010,docs/data_dictionary.xlsx,"Đủ 7 fields, type/unit/range/logic, provenance, availability; không SalePrice dependency",6
+T006,1,1,M4,M3,Must,R07,Thiết kế split và evaluation protocol,T001;T004,T008;T009;T010;T012,docs/evaluation_protocol.md,"Reserve replay theo thời gian; train/cal/test disjoint; CV metric, seed, criteria, mask holdout labels",5
+T007,1,1,M5,M3,Must,R09,Chốt input schema và API contract,T001;T005,T008;T020;T034;T040,docs/api_contract.md,"Types/units, reference period, optional/default, error, response interval/version; ký duyệt M3/M5",5
+T008,1,1,M2,M5,Must,R01;R12,Kickoff gate G0,T002;T003;T007;T006,T009;T010;T034,docs/kickoff_decisions.md,"Roles, dates pending, AI policy, scope/contract; M4 protocol T006 được xác nhận thêm",2
+T009,1,2,M1,M4,Must,R03,Tự viết generator property context,T005;T006;T008,T011,src/generate_synthetic.py; data/synthetic/property_context.csv,Deterministic by Id/seed; distances + renovation + DOM hợp lý; không label,7
+T010,1,2,M1,M4,Must,R03,Tự viết generator market context,T005;T006;T008,T011,data/synthetic/market_context.csv,"Unique month, bounded smooth rate, prior-month availability; documented assumptions",4
+T011,1,2,M1,M3,Must,R02;R03,Merge và QA dữ liệu,T009;T010,T012,data/processed/merged_data.csv; reports/merge_qc.md,"Join 1:1 Id và N:1 month; giữ row count, no label edits, key/range/seed checks",5
+T012,1,2,M4,M1,Must,R07,Khóa split manifest và label access,T006;T011,T013;T019;T024;T040,data/processed/split_manifest.csv,"All labeled IDs disjoint/exhaustive, replay chronological, counts/hash; mask heldout labels",4
+T013,2,2,M2,M1,Must,R04,EDA inventory và quality profile,T012,T014;T015;T017,notebooks/02_eda.ipynb; reports/quality_scorecard.md,"7 quality dimensions, missing/duplicates/ranges; target-dependent EDA train only",4
+T014,2,2,M2,M4,Must,R04,Univariate và phân phối giá,T013,T016,reports/figures/; EDA notebook,"Histogram/boxplot, stats, skew, outliers, sample counts, insight",4
+T015,2,2,M2,M3,Must,R04,Segment và bivariate EDA,T013,T016,reports/figures/; EDA notebook,"Neighborhood/type/age, area/quality/amenity vs price; counts và limitations",6
+T016,2,2,M2,M3,Must,R04,Correlation và collinearity review,T014;T015,T017;T019;T020;T039;T049,reports/eda_findings.md,"Correlation heatmap, candidate redundancy, 3–5 evidence-backed findings; không causal claim",4
+T017,3,3,M1,M2,Must,R05,Định nghĩa cleaning rules,T013;T016,T018,docs/cleaning_rules.md,"Structural NA vs unknown; invalid year/area, duplicates, outlier reason; learned rules train-only",5
+T018,3,3,M1,M3,Must,R05,Tự viết cleaning pipeline và audit,T017,T019,src/clean_data.py; notebooks/03_cleaning.ipynb; docs/cleaning_audit_log.csv,Raw unchanged; deterministic rules; before/after counts/missingness; không xóa giá cao vô cớ,7
+T019,3,3,M1,M4,Must,R05,QA cleaned data và gate G1,T018;T016;T012,T021;T050,data/processed/clean_data.csv; reports/g1_review.md,Split keys giữ nguyên hoặc documented exclusions; data dictionary đủ; learned imputation chưa fit ngoài folds,4
+T020,4,3,M3,M4,Must,R06,Feature availability/leakage matrix,T007;T016,T021,docs/feature_dictionary.md,"Id, SalePrice, PricePerSqm, final DOM excluded; time availability & formula đầy đủ",4
+T021,4,4,M3,M1,Must,R06,Tự viết derived features,T019;T020,T022,src/feature_engineering.py; notebooks/04_features.ipynb,Age/remodel/area/bath/flags/amenity; price per m² chỉ EDA; test units và invalid years,6
+T022,4,4,M3,M4,Must,R06,Preprocessing pipeline,T021,T023,src/preprocessing.py,Imputation/encoding/scaling per fold; unknown handling; same raw schema training/inference,7
+T023,4,4,M3,M4,Must,R06,Feature selection và VIF,T022,T024,reports/feature_selection.md,Train-fold only; compare redundancy/VIF and selection; explain drops; log-target approach,5
+T024,4,4,M4,M3,Must,R06;R07,Leakage audit và test pipeline,T023;T012,T025,tests/test_preprocessing.py; reports/leakage_review.md,"Fold boundaries, no target proxy, parity, missing/unknown/units tests; reviewer verified",5
+T025,5,4,M3,M4,Must,R07,Median baseline và shared folds,T024,T026;T027,notebooks/05_training.ipynb; reports/baseline.csv,"Training median per fold, identical folds and USD metrics; mean/std",3
+T026,5,5,M3,M4,Must,R07,Train Linear/Ridge/Lasso,T025,T028;T029,src/train.py; reports/linear_cv.csv,"Three models with fold preprocessing, tune on train; 4 metrics mean/std",6
+T027,5,5,M3,M4,Must,R07,Train RF và boosting,T025,T028;T029,src/train.py; reports/tree_cv.csv,"RF and XGBoost or LightGBM; controlled search, same folds, record hyperparams",7
+T028,5,5,M4,M2,Should,R07,Ablation real vs synthetic vs engineered,T026;T027,,reports/ablation.csv,A/B/C same folds; isolate effects; no claim synthetic causal; report if no lift,5
+T029,5,5,M4,M3,Must,R07,So sánh và chọn model,T026;T027,T030,reports/model_comparison.csv; docs/model_selection.md,"CV 4 metrics mean/std, cost/criteria, chosen model and rationale before test",4
+T030,5,5,M3,M4,Must,R07,Fit và đóng gói final pipeline,T029,T031,models/model_pipeline.joblib; models/model_metadata.json,Fit train only; artifact/version/schema/seed/dependency hash; parity test,4
+T031,5,5,M4,M3,Must,R08,Calibrate prediction interval,T030,T032,models/interval_calibration.json,"Separate calibration, conformal finite-sample quantile, 90% target, no test tuning",4
+T032,5,5,M4,M2,Must,R07;R08,Locked test và residual analysis,T031,T033;T049;T052,notebooks/06_evaluation.ipynb; reports/final_evaluation.md,"4 USD metrics, coverage/width, residual plots, segments/n, over/under and cost; one test",6
+T033,5,5,M4,M5,Must,R07;R08,Model card và gate G2,T032,T037;T043;T051,docs/model_card.md; reports/g2_review.md,"Evidence, KPI gaps, caveats, version match; demo-only approval if criteria unmet",3
+T034,6,2,M5,M3,Must,R09,API/UI skeleton design và local smoke plan,T007;T003;T008,T035;T036,docs/app_wireframe.md; docs/api_test_plan.md,"Request/response fixtures marked fake; health/predict, UI fields; no hardcoded production outputs",5
+T035,6,3,M5,M1,Must,R09,Thử host free tier và storage strategy,T034,T036;T042,docs/deploy_plan.md,"Verify current quotas, URL access, cold start, log persistence/export, fallback",4
+T036,6,4,M3,M5,Must,R09,Tự viết API validation và frontend form,T034;T035,T037,api/schemas.py; app/Home.py,"Valid/invalid cases, unit mapping, historical caveat; no SalePrice input",7
+T037,6,6,M5,M3,Must,R09,Tích hợp model vào API,T033;T036,T038;T041,api/main.py,"Load same version artifact, health/predict; interval not fixed; tests valid/invalid payload",6
+T038,6,6,M5,M4,Must,R09,Kết nối Streamlit với API,T037,T039;T042,app/Home.py,"Actual HTTP calls, error states, estimated price/interval/version, consistent units",5
+T039,6,6,M2,M5,Should,R11,Market Insights và pricing advisory,T016;T038,,app/pages/; reports/insights.md,Historical charts; asking price comparison and caveats; optional separate page,4
+T040,7,5,M5,M4,Must,R10,Thiết kế log và feedback contract,T007;T012,T041;T043,docs/log_schema.md,"Prediction ID, inputs, version, timestamp, interval; label match/reveal, no PII",4
+T041,7,6,M5,M4,Must,R10,Tự viết logging + feedback ingestion,T037;T040,T042,src/monitor.py; data/monitoring/,"Valid request logged, delayed feedback joins by ID; duplicates/invalid separated",5
+T042,6,6,M5,M2,Must,R09,Cloud deployment + external smoke,T038;T041;T035,T044;T048,docs/deployment.md; reports/smoke_test.md,Actual API and UI links checked externally; cold start/restart caveat; export logs,6
+T043,7,6,M4,M1,Must,R10,Thiết kế replay batches và baseline,T033;T040,T044,data/monitoring/replay_manifest.csv; docs/retraining_policy.md,Reserved IDs; normal/shift scenario; keep real x/y paired; labels hidden until predictions,5
+T044,7,7,M1,M4,Must,R10,Run deployed replay và delayed feedback,T042;T043,T045;T046,data/monitoring/prediction_logs.csv; feedback.csv,Real API predictions logged before reveal; source flags; evidence timestamps/versions,5
+T045,7,7,M5,M1,Must,R10,Implement drift monitoring,T044,T047,notebooks/07_monitoring.ipynb; reports/monitoring/drift.html,"Compare training reference vs batches; method bins, n, unknown handling, drift scenario",5
+T046,7,7,M4,M5,Must,R10,Rolling error và coverage monitoring,T044,T047,reports/monitoring/performance.csv,"Matched labels only; rolling n>=50 policy, RMSE/MAE/coverage, missing labels N/A",5
+T047,7,7,M5,M4,Must,R10,Monitoring report và alert tests,T045;T046,T048;T049,reports/monitoring/; tests/test_monitoring.py,"Dynamic report, normal/shift, delayed labels, fire/no-fire, trigger logic and limitations",5
+T048,7,7,M5,M2,Must,R09;R10,Gate G3 – integrated acceptance,T047;T042,T052;T053,reports/g3_review.md,"Live links, dynamic monitoring, model version match, reproducibility and known hosting limits",3
+T049,8,7,M2,M4,Must,R11,Business recommendations và limitations,T032;T016;T047,T054,docs/business_recommendations.md,"Evidence-based pricing rules/drivers; synthetic, historical, bias, uncertainty and drift limits",5
+T050,8,8,M1,M2,Must,R12,Data evidence pack,T019,T054,reports/data_evidence.md,"Dictionary, raw manifest, synthetic assumptions, EDA & audit linked, no restricted data",3
+T051,8,8,M3,M4,Must,R12,Model reproducibility evidence pack,T033,T054,reports/model_evidence.md,"Run commands, versions, split/feature/CV and artifact metadata, student authorship",3
+T052,8,8,M4,M2,Must,R12,Evaluation and monitoring evidence pack,T048;T032,T054;T055,reports/eval_monitor_evidence.md,"Metrics verified, figures, coverage, alert/replay evidence and caveats",3
+T053,8,8,M5,M2,Must,R12,Deployment guide và demo backup,T048,T054;T055,docs/deployment.md; reports/demo_recording_link.md,"External links valid, reproducible runbook, backup demo, no secrets",3
+T054,8,8,M2,M1,Must,R11;R12,Final report PDF,T049;T050;T051;T052;T053,T055,reports/final_report.pdf,12 chapter outline; data/model/deployment/monitoring evidence T052/T053 also reviewed; sources and limitations,7
+T055,8,8,M2,M4,Must,R12,Slides và rehearsal,T054;T052;T053,T056,reports/presentation.pptx; demo agenda,All five roles speak; live demo + backup; consistent actual metrics,5
+T056,8,8,M2,M5,Must,R12,Gate G4 – submission QA,T055,,README.md; reports/submission_checklist.md,"All Must Done with evidence, GitHub/dictionary/live links/monitoring/PDF/PPTX/demo; review actual deadlines",3
