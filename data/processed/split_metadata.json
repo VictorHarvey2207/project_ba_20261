@@ -1,0 +1,25 @@
+{
+  "split_version": "1.0.0",
+  "seed": 42,
+  "created_at_utc": "2026-12-20T08:27:37.470652+00:00",
+  "total_records": 1460,
+  "replay_cutoff_ym": 200911,
+  "dev_max_ym": 200910,
+  "replay_min_ym": 200911,
+  "partition_counts": {
+    "train": 874,
+    "replay": 212,
+    "test": 187,
+    "calibration": 187
+  },
+  "partition_shares": {
+    "train": 0.5986,
+    "replay": 0.1452,
+    "test": 0.1281,
+    "calibration": 0.1281
+  },
+  "input_merged_csv": "data\\processed\\merged_data.csv",
+  "input_merged_sha256": "840630442c8d154652c2bd1ea98c84c4bcdff26579415b1793ec81046b743462",
+  "output_manifest_csv": "data\\processed\\split_manifest.csv",
+  "output_manifest_sha256": "fa5b2086c9dbe693901f4642eaf1303510fb78fc1154debd6c9fd0eba44eb76c"
+}

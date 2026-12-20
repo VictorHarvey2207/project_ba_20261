@@ -1,0 +1,56 @@
+{
+  "generator_version": "1.2.0",
+  "seed": 42,
+  "generated_at_utc": "2026-12-20T08:27:35.831160+00:00",
+  "input_raw_train": "data\\raw\\train.csv",
+  "input_raw_train_sha256": "1e18addf81e5e4d347cc17ee6075bbe4a42b7fa26b9e5b063e8f692a5f929d41",
+  "pre_decision_columns_used": [
+    "Id",
+    "Neighborhood",
+    "YearBuilt",
+    "YearRemodAdd",
+    "GrLivArea",
+    "OverallQual",
+    "OverallCond",
+    "YrSold",
+    "MoSold"
+  ],
+  "distance_lognormal_sigmas": {
+    "school": 0.25,
+    "hospital": 0.25,
+    "transit": 0.28
+  },
+  "domain_audit": {
+    "total_input_rows": 1460,
+    "pre1950_remod1950_count": 166,
+    "yr_sold_lt_remod_count": 1,
+    "yr_sold_lt_remod_ids": [
+      524
+    ],
+    "yr_sold_lt_built_count": 0,
+    "yr_sold_lt_built_ids": [],
+    "remod_lt_built_count": 0,
+    "remod_lt_built_ids": [],
+    "interest_rate_fallback_count": 0,
+    "interest_rate_fallback_ids": []
+  },
+  "outputs": {
+    "market_context_csv": {
+      "path": "data\\synthetic\\market_context.csv",
+      "rows": 56,
+      "sha256": "4e603814848454c53a6e76b1738a74e4089dcef4e0f1a6246aa1dfb73595d699"
+    },
+    "property_context_csv": {
+      "path": "data\\synthetic\\property_context.csv",
+      "rows": 1460,
+      "sha256": "a7ff9ff638dc1b049d59fa8cc788a1df15764f59353e72c724bb94df3d455169"
+    },
+    "merged_data_csv": {
+      "path": "data\\processed\\merged_data.csv",
+      "rows": 1460,
+      "cols": 88,
+      "sha256": "840630442c8d154652c2bd1ea98c84c4bcdff26579415b1793ec81046b743462"
+    },
+    "market_rate_chart_png": "reports\\figures\\market_interest_rate_trend.png"
+  }
+}
