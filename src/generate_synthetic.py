@@ -410,17 +410,29 @@ def plot_market_rate_trend(market_df: pd.DataFrame, out_path: Path) -> bool:
     df = market_df.sort_values(["ReferenceYear", "ReferenceMonth"]).reset_index(drop=True)
     labels = [f"{int(y)}-{int(m):02d}" for y, m in zip(df["ReferenceYear"], df["ReferenceMonth"])]
 
-    fig, ax = plt.subplots(figsize=(10, 4))
-    ax.plot(range(len(df)), df["LocalInterestRate"], marker="o", markersize=3.5, linewidth=1.8, color="#1f77b4")
+    fig, ax = plt.subplots(figsize=(10.5, 4.2))
+    ax.plot(range(len(df)), df["LocalInterestRate"], marker="o", markersize=3.5, linewidth=1.8, color="#1f77b4", label="LocalInterestRate")
     ax.set_title("Synthetic Monthly LocalInterestRate Trend (2005-12 to 2010-07, seed=42)")
     ax.set_ylabel("LocalInterestRate (%/year)")
     ax.set_xlabel("Reference Month")
     ax.set_ylim(max(2.0, df["LocalInterestRate"].min() - 0.5), min(10.0, df["LocalInterestRate"].max() + 0.5))
     ax.grid(True, linestyle="--", alpha=0.4)
 
+    # Mark the single chronological boundary between Development (train/cal/test: 2006-01..2009-10)
+    # and Chronological Replay (2009-11..2010-07)
+    if "2009-10" in labels and "2009-11" in labels:
+        cut_x = labels.index("2009-10") + 0.5
+        ax.axvline(cut_x, color="#d62728", linestyle="--", linewidth=1.6, label="Chronological Split: Dev (train/cal/test) | Replay (>=2009-11)")
+        ax.axvspan(cut_x, len(df) - 0.5, color="#ff9896", alpha=0.14)
+        ax.legend(loc="upper right", fontsize=8.5)
+
     tick_idx = list(range(0, len(df), 6))
     if tick_idx[-1] != len(df) - 1:
-        tick_idx.append(len(df) - 1)
+        # Avoid overlapping last two tick labels (e.g., 2010-06 and 2010-07)
+        if (len(df) - 1) - tick_idx[-1] < 3:
+            tick_idx[-1] = len(df) - 1
+        else:
+            tick_idx.append(len(df) - 1)
     ax.set_xticks(tick_idx)
     ax.set_xticklabels([labels[i] for i in tick_idx], rotation=35, ha="right")
 
