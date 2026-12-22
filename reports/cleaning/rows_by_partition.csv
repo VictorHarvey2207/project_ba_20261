@@ -1,6 +1,5 @@
-partition,rows_before,rows_after
-train,874,872
-replay,212,212
-test,187,187
+partition,before,after
+train,874,874
 calibration,187,187
-total,1460,1458
+test,187,187
+replay,212,212

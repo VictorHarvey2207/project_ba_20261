@@ -1,110 +1,109 @@
-"""Tests for Module 3 cleaning (src/clean_data.py). Run: python -m pytest tests/test_cleaning.py"""
-
-from __future__ import annotations
-
 import sys
 import unittest
 from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from clean_data import PARTITIONS, RAW_CATEGORIES, REQUIRED, clean, standardize_rows
 
-from clean_data import (  # noqa: E402
-    ABSENT, DEFERRED_NA_COLUMNS, LABEL_MAP, clean, load_clean_data, load_merged, standardize_rows,
-)
+
+def sample():
+    manifest = pd.DataFrame({
+        "Id": ["1", "2", "3", "4"], "YrSold": "2008", "MoSold": "3",
+        "partition": PARTITIONS, "split_version": "1.0.0",
+    }, dtype="string")
+    values = {
+        "SalePrice": "175000", "YearBuilt": "1980", "YearRemodAdd": "1980",
+        "LotArea": "9500", "GrLivArea": "1200", "GarageArea": "0", "GarageCars": "0",
+        "TotalBsmtSF": "0", "BsmtFinSF1": "0", "BsmtFinSF2": "0", "BsmtUnfSF": "0",
+        "BldgType": "1Fam", "RenovationCount": "0", "RenovationLevel": "None", "MasVnrArea": "0",
+    }
+    rows = pd.DataFrame("", columns=sorted(REQUIRED), index=range(4), dtype="string")
+    rows[["Id", "YrSold", "MoSold"]] = manifest[["Id", "YrSold", "MoSold"]]
+    for field, value in values.items():
+        rows[field] = pd.array([value] * len(rows), dtype="string")
+    return rows, manifest
 
 
 class TestCleaning(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.merged = load_merged(ROOT / "data/processed/merged_data.csv")
-        cls.manifest = pd.read_csv(ROOT / "data/processed/split_manifest.csv")
-        cls.clean, cls.audit, cls.summary = clean(cls.merged, cls.manifest)
-        cls.part = cls.manifest.set_index("Id")["partition"]
+    def test_missing_veneer_is_distinct_from_absence_and_conflict(self):
+        rows, manifest = sample()
+        rows.loc[1, "MasVnrArea"] = ""
+        rows.loc[2, "MasVnrArea"] = "312"
+        rows.loc[2, ["TotalBsmtSF", "BsmtUnfSF"]] = "600"
+        raw = pd.DataFrame("", index=["1", "2", "3", "4"], columns=RAW_CATEGORIES, dtype="string")
+        raw["MasVnrType"] = pd.array(["None", "NA", "None", ""], dtype="string")
+        raw.loc["1", "Alley"] = "NA"
+        result, audit = clean(rows, manifest, raw)
+        result = result.set_index("Id")
+        self.assertEqual(result.at["1", "MasVnrType"], "Absent")
+        self.assertEqual(result.at["1", "Alley"], "Absent")
+        self.assertTrue(pd.isna(result.at["2", "MasVnrType"]))
+        self.assertTrue(pd.isna(result.at["2", "MasVnrArea"]))
+        self.assertTrue(pd.isna(result.at["3", "MasVnrType"]))
+        self.assertEqual(result.at["3", "MasVnrArea"], "312")
+        self.assertEqual(result.at["1", "BsmtExposure"], "Absent")
+        self.assertTrue(pd.isna(result.at["3", "BsmtExposure"]))
+        self.assertEqual(result.at["1", "RenovationLevel"], "Absent")
+        flagged = audit.table().query("rule == 'CL02' and action == 'flag'")
+        self.assertEqual(flagged["ids"].tolist(), ["3"])
 
-    def test_inputs_not_modified(self) -> None:
-        again = load_merged(ROOT / "data/processed/merged_data.csv")
-        pd.testing.assert_frame_equal(self.merged, again)
+    def test_normalization_with_schema_without_optional_indicators(self):
+        payload = pd.DataFrame({
+            "BldgType": [" Duplex ", "town home"], "GarageCars": [1, 0],
+            "TotalBsmtSF": [850, 0], "MSSubClass": [20, 30],
+            "ReferenceYear": [2008, 2008], "ReferenceMonth": [3, 3],
+        })
+        normalized = standardize_rows(payload)
+        self.assertEqual(normalized.BldgType.tolist(), ["Duplx", "Unknown"])
+        self.assertEqual(normalized.MSSubClass.tolist(), ["SC20", "SC30"])
+        pd.testing.assert_frame_equal(normalized, standardize_rows(normalized))
 
-    def test_only_train_rows_dropped(self) -> None:
-        dropped = set(self.merged["Id"]) - set(self.clean["Id"])
-        self.assertEqual(dropped, {524, 1299})
-        self.assertTrue(all(self.part[i] == "train" for i in dropped))
-        for p in ("calibration", "test", "replay"):
-            n_before = (self.manifest["partition"] == p).sum()
-            n_after = (self.clean["Id"].map(self.part) == p).sum()
-            self.assertEqual(n_before, n_after, p)
+    def test_holdout_labels_do_not_affect_results_or_audit(self):
+        rows, manifest = sample()
+        a, logs_a = clean(rows, manifest)
+        rows.loc[1:, "SalePrice"] = ["-5", "900000", ""]
+        b, logs_b = clean(rows, manifest)
+        pd.testing.assert_frame_equal(a, b)
+        pd.testing.assert_frame_equal(logs_a.table(), logs_b.table())
+        self.assertTrue(b.loc[b.partition.ne("train"), "SalePrice"].isna().all())
 
-    def test_saleprice_unchanged(self) -> None:
-        before = self.merged.set_index("Id")["SalePrice"]
-        after = self.clean.set_index("Id")["SalePrice"]
-        pd.testing.assert_series_equal(after, before.loc[after.index], check_names=False)
+    def test_deduplicate_only_identical_rows_for_same_key(self):
+        rows, manifest = sample()
+        rows = pd.concat([rows, rows.iloc[[0]]], ignore_index=True)
+        result, audit = clean(rows, manifest)
+        self.assertEqual(result.Id.tolist(), ["1", "2", "3", "4"])
+        self.assertEqual(audit.table().query("action == 'drop_exact_duplicate'").ids.tolist(), ["1"])
+        self.assertIn("flag", set(audit.table().query("rule == 'CL03'").action))
+        bad = rows.loc[rows.Id.eq("3")].assign(LotArea="7000")
+        with self.assertRaisesRegex(ValueError, "held-out ID"):
+            clean(pd.concat([rows, bad], ignore_index=True), manifest)
 
-    def test_only_deferred_columns_have_missing(self) -> None:
-        na = self.clean.isna().sum()
-        self.assertEqual(set(na[na > 0].index), set(DEFERRED_NA_COLUMNS))
-        self.assertLess(na["LotFrontage"], 300)
-        for col in ("Electrical", "BsmtExposure", "BsmtFinType2"):
-            self.assertEqual(na[col], 1, col)
+    def test_invalid_values_and_valid_outliers_are_treated_differently(self):
+        rows, manifest = sample()
+        rows.loc[0, ["GrLivArea", "SalePrice"]] = ["5000", "170000"]
+        rows.loc[1, "GrLivArea"] = "-10"
+        rows.loc[2, "LotArea"] = "bad"
+        rows.loc[0, ["YearRemodAdd", "RenovationCount", "RenovationLevel"]] = ["2009", "2", "Major"]
+        result, audit = clean(rows, manifest)
+        output = result.set_index("Id")
+        self.assertEqual(output.at["1", "GrLivArea"], "5000")
+        mask = ["YearRemodAdd", "RenovationCount", "RenovationLevel"]
+        self.assertTrue(output.loc["1", mask].isna().all())
+        self.assertTrue(pd.isna(output.at["2", "GrLivArea"]))
+        self.assertTrue(pd.isna(output.at["3", "LotArea"]))
+        self.assertIn("keep_for_review", set(audit.table().action))
+        rows.loc[0, "SalePrice"] = "-1"
+        result, audit = clean(rows, manifest)
+        self.assertEqual(result.Id.tolist(), ["2", "3", "4"])
+        self.assertEqual(audit.table().query("action == 'excluded'").ids.tolist(), ["1"])
 
-    def test_plain_read_csv_round_trip(self) -> None:
-        """Default pandas reader must not turn labels back into NaN."""
-        plain = pd.read_csv(ROOT / "data/processed/clean_data.csv")
-        na = plain.isna().sum()
-        self.assertEqual(set(na[na > 0].index), set(DEFERRED_NA_COLUMNS))
-        self.assertEqual(len(load_clean_data()), len(self.clean))
-
-    def test_structural_absence_consistent(self) -> None:
-        c = self.clean
-        self.assertTrue(((c["BsmtQual"] == ABSENT) == (c["TotalBsmtSF"] == 0)).all())
-        self.assertTrue(((c["GarageType"] == ABSENT) == (c["GarageArea"] == 0)).all())
-        self.assertTrue(((c["FireplaceQu"] == ABSENT) == (c["Fireplaces"] == 0)).all())
-        self.assertTrue(((c["PoolQC"] == ABSENT) == (c["PoolArea"] == 0)).all())
-        self.assertTrue(((c["RenovationLevel"] == ABSENT) == (c["RenovationCount"] == 0)).all())
-        self.assertTrue(((c["HasGarage"] == 0) == (c["GarageArea"] == 0)).all())
-
-    def test_masonry_consistent(self) -> None:
-        c = self.clean
-        absent = c["MasVnrType"] == ABSENT
-        self.assertTrue((c.loc[absent, "MasVnrArea"] == 0).all())
-        self.assertTrue((c.loc[c["MasVnrType"].notna() & ~absent, "MasVnrArea"] > 0).all())
-        self.assertEqual(sorted(c.loc[c["MasVnrType"].isna(), "Id"]), [625, 1301, 1335])
-
-    def test_labels_harmonised(self) -> None:
-        for col, mapping in LABEL_MAP.items():
-            self.assertFalse(self.clean[col].isin(mapping.keys()).any(), col)
-        self.assertTrue(set(self.clean["Exterior2nd"]) - {"Other"} <= set(self.clean["Exterior1st"]) | {"CBlock"})
-
-    def test_types_and_columns(self) -> None:
-        self.assertTrue(self.clean["MSSubClass"].str.match(r"^SC\d+$").all())
-        self.assertNotIn("Utilities", self.clean.columns)
-        self.assertTrue({"HasGarage", "RemodYearCensored"} <= set(self.clean.columns))
-        self.assertFalse(self.clean["GarageYrBlt"].isna().any())
-        self.assertFalse((self.clean["YearRemodAdd"] > self.clean["YrSold"]).any())
-        self.assertEqual(self.clean["RemodYearCensored"].sum(),
-                         ((self.clean["YearBuilt"] < 1950) & (self.clean["YearRemodAdd"] == 1950)).sum())
-
-    def test_deterministic(self) -> None:
-        again, _, _ = clean(self.merged, self.manifest)
-        pd.testing.assert_frame_equal(self.clean, again)
-
-    def test_row_rules_work_on_single_api_like_row(self) -> None:
-        """standardize_rows must run on one raw row (API / replay batch) without dropping it."""
-        row = self.merged[self.merged["Id"] == 1300].copy()
-        out = standardize_rows(row)
-        self.assertEqual(len(out), 1)
-        self.assertTrue(out["MSSubClass"].iloc[0].startswith("SC"))
-
-    def test_audit_log_covers_every_change(self) -> None:
-        self.assertEqual(set(self.audit.loc[self.audit.action == "drop_row", "Id"]), {524, 1299})
-        self.assertIn("C08", set(self.audit.rule_id))
-        modified = self.audit[self.audit.action == "modify"]
-        before = self.merged.set_index("Id")
-        for _, r in modified.sample(min(200, len(modified)), random_state=0).iterrows():
-            old = before.at[int(r.Id), r.column]
-            self.assertEqual("" if pd.isna(old) else str(old), str(r.old_value))
+    def test_split_date_mismatch(self):
+        rows, manifest = sample()
+        rows.loc[0, "MoSold"] = "4"
+        with self.assertRaisesRegex(ValueError, "MoSold"):
+            clean(rows, manifest)
 
 
 if __name__ == "__main__":

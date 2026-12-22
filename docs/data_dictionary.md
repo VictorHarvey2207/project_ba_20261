@@ -50,13 +50,15 @@ Neighborhood base distances (`km`) are grouped by hypothetical urban/suburban sp
 
 ---
 
-## 5. Clean Layer Notes (Module 3, `clean_version 1.0.0`)
+## 5. Clean layer (Module 3, v1.1.0)
 
-`data/processed/clean_data.csv` keeps every field above with these changes (details: `docs/cleaning_rules.md`):
+The clean table retains the source fields and adds `partition` and `split_version` from the split manifest. `SalePrice` is present for train only. Partition, version, and ID are excluded from predictors.
 
-| Column | Change in clean layer | Type | Values |
-|---|---|---|---|
-| `RenovationLevel` | Literal `"None"` → `"Absent"` (same meaning: `RenovationCount == 0`) so default `pd.read_csv` no longer parses it as NaN. API/replay must call `standardize_rows()` to apply the same mapping. | `string` (enum) | `{"Absent", "Minor", "Major"}` |
-| `HasGarage` | **New** flag, `1` if `GarageArea > 0` else `0`; added because `GarageYrBlt` of garage-less homes is set to `YearBuilt`. | `int64` | `{0, 1}` |
-| `RemodYearCensored` | **New** flag, `1` if `YearBuilt < 1950` and `YearRemodAdd == 1950` (Ames records pre-1950 remodels as 1950). | `int64` | `{0, 1}` |
-| `Utilities` | **Dropped** (100% `AllPub` on train). | — | — |
+| Column | Representation in the clean table |
+|---|---|
+| `RenovationLevel` | `Absent` when the source records zero renovations and the category is `None`; otherwise `Minor`, `Major`, or missing if the underlying chronology is invalid. |
+| `MasVnrType` | `Absent` only when the verified raw token and zero area agree. Other unknowns and conflicts are kept for review. |
+| `MSSubClass` | Nominal text such as `SC20`. |
+| `Utilities` | Retained. Feature selection is handled in Module 4. |
+
+See [cleaning rules](cleaning_rules.md) for the category mappings, missing-data rules, and audit scope.
