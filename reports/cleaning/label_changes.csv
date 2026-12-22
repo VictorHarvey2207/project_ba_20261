@@ -1,0 +1,28 @@
+partition,field,before,after,affected_rows
+train,MSZoning,C (all),C,3
+test,MSZoning,C (all),C,3
+replay,MSZoning,C (all),C,4
+train,BldgType,2fmCon,2FmCon,19
+test,BldgType,2fmCon,2FmCon,5
+calibration,BldgType,2fmCon,2FmCon,1
+replay,BldgType,2fmCon,2FmCon,6
+train,BldgType,Duplex,Duplx,25
+test,BldgType,Duplex,Duplx,10
+replay,BldgType,Duplex,Duplx,7
+calibration,BldgType,Duplex,Duplx,10
+train,BldgType,Twnhs,TwnhsI,25
+replay,BldgType,Twnhs,TwnhsI,6
+calibration,BldgType,Twnhs,TwnhsI,8
+test,BldgType,Twnhs,TwnhsI,4
+test,Exterior2nd,Brk Cmn,BrkComm,2
+train,Exterior2nd,Brk Cmn,BrkComm,3
+calibration,Exterior2nd,Brk Cmn,BrkComm,1
+replay,Exterior2nd,Brk Cmn,BrkComm,1
+train,Exterior2nd,CmentBd,CemntBd,33
+replay,Exterior2nd,CmentBd,CemntBd,8
+calibration,Exterior2nd,CmentBd,CemntBd,11
+test,Exterior2nd,CmentBd,CemntBd,8
+train,Exterior2nd,Wd Shng,WdShing,23
+calibration,Exterior2nd,Wd Shng,WdShing,4
+test,Exterior2nd,Wd Shng,WdShing,5
+replay,Exterior2nd,Wd Shng,WdShing,6

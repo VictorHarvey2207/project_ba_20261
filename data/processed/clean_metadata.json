@@ -1,0 +1,29 @@
+{
+  "clean_version": "1.1.0",
+  "split_version": "1.0.0",
+  "input_hashes": {
+    "merged_data.csv": "840630442c8d154652c2bd1ea98c84c4bcdff26579415b1793ec81046b743462",
+    "split_manifest.csv": "fa5b2086c9dbe693901f4642eaf1303510fb78fc1154debd6c9fd0eba44eb76c",
+    "train.csv": "1e18addf81e5e4d347cc17ee6075bbe4a42b7fa26b9e5b063e8f692a5f929d41",
+    "generation_metadata.json": "36eaf984d0c08a1ca7ae8af990d2a337478a31309827acf1c22ab551793684d8"
+  },
+  "output_hashes": {
+    "clean_data.csv": "94dbac63f1235246419147229cfb56ab0d8c02f283a9c8756a1d81bc5455e754",
+    "cleaning_audit_log.csv": "18e747769b97a751beb070a817f4778c40186a95fb06a88e0322ba0da395a29f",
+    "missing_before_after.csv": "ab18eda8365f4aeb06127da9dafaeb29acd6e3a4592dfb9e987c9d23a291fbdd",
+    "label_changes.csv": "79a1207ccbbf0d6bfcdf843ed52c7b74fe1c19b5e08edd670ffd393b759366df",
+    "rows_by_partition.csv": "84b8bf4db52b749e4e75a8d0260de4e763cb28fa8d9359efff8ee1ceaf7890a8",
+    "train_target_before_after.csv": "6781d105a0ed0d10284dc2e674aaac9787516cb8d96013dbfb933492a57cabb5"
+  },
+  "raw_categories_verified": true,
+  "rows_in": 1460,
+  "rows_out": 1460,
+  "columns_out": 90,
+  "partition_counts": {
+    "train": 874,
+    "replay": 212,
+    "test": 187,
+    "calibration": 187
+  },
+  "masked_heldout_labels": 586
+}

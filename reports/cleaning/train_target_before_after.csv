@@ -1,0 +1,5 @@
+field,action,before,after
+GrLivArea,median,1454.5,1454.5
+GrLivArea,iqr,636.75,636.75
+SalePrice,median,163700.0,163700.0
+SalePrice,iqr,84000.0,84000.0

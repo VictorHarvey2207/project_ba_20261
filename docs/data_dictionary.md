@@ -47,3 +47,18 @@ Neighborhood base distances (`km`) are grouped by hypothetical urban/suburban sp
 3. **Suburban Sprawl Pattern (Module 2 EDA):** In Ames, higher-priced newer neighborhoods (`NoRidge`, `NridgHt`, `StoneBr`, `Somerst`) lie in the Outer Suburban ring, while older budget neighborhoods (`IDOTRR`, `OldTown`, `Edwards`) lie in the Central Core. Consequently, `DistanceToTransit` and `DistanceToHospital` will correlate positively with `SalePrice` — consistent with U.S. suburban sprawl dynamics rather than a data error.
 
 > **Note:** Synthetic variables represent documented scenario assumptions for analytics lifecycle training and must **not** be interpreted as observed empirical measurements or causal price drivers.
+
+---
+
+## 5. Clean layer (Module 3, v1.1.0)
+
+The clean table retains the source fields and adds `partition` and `split_version` from the split manifest. `SalePrice` is present for train only. Partition, version, and ID are excluded from predictors.
+
+| Column | Representation in the clean table |
+|---|---|
+| `RenovationLevel` | `Absent` when the source records zero renovations and the category is `None`; otherwise `Minor`, `Major`, or missing if the underlying chronology is invalid. |
+| `MasVnrType` | `Absent` only when the verified raw token and zero area agree. Other unknowns and conflicts are kept for review. |
+| `MSSubClass` | Nominal text such as `SC20`. |
+| `Utilities` | Retained. Feature selection is handled in Module 4. |
+
+See [cleaning rules](cleaning_rules.md) for the category mappings, missing-data rules, and audit scope.

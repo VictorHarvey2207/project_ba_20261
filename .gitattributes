@@ -1,0 +1,4 @@
+data/processed/clean_data.csv text eol=lf
+data/processed/clean_metadata.json text eol=lf
+docs/cleaning_audit_log.csv text eol=lf
+reports/cleaning/*.csv text eol=lf
