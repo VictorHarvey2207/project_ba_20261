@@ -1,7 +1,9 @@
 import unittest
+from io import BytesIO
 import warnings
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
@@ -82,6 +84,27 @@ class TestPreprocessing(unittest.TestCase):
         self.assertNotIn("NewNeighborhood", categories)
         np.testing.assert_array_equal(categories, category_encoder.categories_[0])
         self.assertEqual(numeric.named_steps["impute"].statistics_[position], train_fold["GrLivArea"].median())
+
+    def test_fitted_feature_names_and_order_survive_serialization(self):
+        model = build_regressor(Ridge(alpha=1.0), log_target=True).fit(self.X, self.y)
+        pipeline = model.regressor_.named_steps["preprocess"]
+        sample = self.X.iloc[:3]
+        names = pipeline.get_feature_names_out()
+        self.assertEqual(len(names), pipeline.transform(sample).shape[1])
+        self.assertEqual(len(names), len(set(names)))
+        self.assertIn("numeric__HouseAge", names)
+        self.assertTrue(any(name.startswith("categorical__Neighborhood_") for name in names))
+        self.assertNotIn("numeric__YearBuilt", names)
+        self.assertFalse(any("SalePrice" in name for name in names))
+
+        buffer = BytesIO()
+        joblib.dump(model, buffer)
+        buffer.seek(0)
+        reloaded = joblib.load(buffer)
+        np.testing.assert_array_equal(
+            names, reloaded.regressor_.named_steps["preprocess"].get_feature_names_out()
+        )
+        np.testing.assert_allclose(model.predict(sample), reloaded.predict(sample))
 
     def test_log_target_returns_usd_and_loader_refuses_exposed_labels(self):
         model = build_regressor(Ridge(alpha=1.0), log_target=True).fit(self.X, self.y)

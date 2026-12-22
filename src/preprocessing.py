@@ -80,6 +80,10 @@ class NumericRedundancyFilter(TransformerMixin, BaseEstimator):
         return np.asarray(self.selected_, dtype=object)
 
 
+def _derived_feature_names(transformer, input_features):
+    return np.asarray(NUMERIC + DERIVED + CATEGORIES, dtype=object)
+
+
 def build_preprocessor(*, scale=True, select=True):
     numeric = Pipeline([
         ("impute", SimpleImputer(strategy="median", keep_empty_features=True).set_output(transform="pandas")),
@@ -91,7 +95,9 @@ def build_preprocessor(*, scale=True, select=True):
         ("encode", OneHotEncoder(handle_unknown="ignore", drop="first")),
     ])
     return Pipeline([
-        ("features", FunctionTransformer(build_features, validate=False)),
+        ("features", FunctionTransformer(
+            build_features, validate=False, feature_names_out=_derived_feature_names,
+        )),
         ("columns", ColumnTransformer([
             ("numeric", numeric, list(NUMERIC + DERIVED)),
             ("categorical", categorical, list(CATEGORIES)),
