@@ -1,0 +1,8 @@
+column,label_before,label_after,rows
+MSZoning,C (all),C,10
+BldgType,2fmCon,2FmCon,31
+BldgType,Duplex,Duplx,52
+BldgType,Twnhs,TwnhsI,43
+Exterior2nd,Wd Shng,WdShing,38
+Exterior2nd,CmentBd,CemntBd,60
+Exterior2nd,Brk Cmn,BrkComm,7

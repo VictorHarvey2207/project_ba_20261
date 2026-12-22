@@ -1,0 +1,48 @@
+{
+  "clean_version": "1.0.0",
+  "created_at_utc": "2026-12-21T10:52:12.326358+00:00",
+  "input_merged_csv": "data/processed/merged_data.csv",
+  "input_merged_sha256": "6b23184f31f08f07a2e3abebc6b54532b7f7b05753e5bea8f873f48614c05191",
+  "input_manifest_csv": "data/processed/split_manifest.csv",
+  "input_manifest_sha256": "8d7a28aee970855eec51a6c0f07ccef4285d76f45eb55cacab1e4a975cbaa026",
+  "output_clean_csv": "data/processed/clean_data.csv",
+  "output_clean_sha256": "6a8d24e405da04c821f64e8aa3fb6a3b7239d4611e383efa7a7f728dc346ac5a",
+  "audit_log_csv": "docs/cleaning_audit_log.csv",
+  "read_csv_options": "pd.read_csv(path, keep_default_na=False, na_values=['']) or src.clean_data.load_clean_data()",
+  "absent_token": "Absent",
+  "rows_in": 1460,
+  "rows_out": 1458,
+  "cols_in": 88,
+  "cols_out": 89,
+  "dropped_rows": [
+    524,
+    1299
+  ],
+  "dropped_columns": [
+    "Utilities"
+  ],
+  "added_columns": [
+    "HasGarage",
+    "RemodYearCensored"
+  ],
+  "held_out_rows_matching_outlier_rule": [],
+  "remaining_missing": {
+    "LotFrontage": 259,
+    "MasVnrType": 3,
+    "BsmtExposure": 1,
+    "BsmtFinType2": 1,
+    "Electrical": 1
+  },
+  "actions_by_rule": {
+    "C02": 241,
+    "C03": 1,
+    "C04": 8405,
+    "C05": 89,
+    "C06": 4,
+    "C07": 1,
+    "C08": 1,
+    "C10": 2,
+    "C11": 265,
+    "F01": 2
+  }
+}

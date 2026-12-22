@@ -47,3 +47,16 @@ Neighborhood base distances (`km`) are grouped by hypothetical urban/suburban sp
 3. **Suburban Sprawl Pattern (Module 2 EDA):** In Ames, higher-priced newer neighborhoods (`NoRidge`, `NridgHt`, `StoneBr`, `Somerst`) lie in the Outer Suburban ring, while older budget neighborhoods (`IDOTRR`, `OldTown`, `Edwards`) lie in the Central Core. Consequently, `DistanceToTransit` and `DistanceToHospital` will correlate positively with `SalePrice` — consistent with U.S. suburban sprawl dynamics rather than a data error.
 
 > **Note:** Synthetic variables represent documented scenario assumptions for analytics lifecycle training and must **not** be interpreted as observed empirical measurements or causal price drivers.
+
+---
+
+## 5. Clean Layer Notes (Module 3, `clean_version 1.0.0`)
+
+`data/processed/clean_data.csv` keeps every field above with these changes (details: `docs/cleaning_rules.md`):
+
+| Column | Change in clean layer | Type | Values |
+|---|---|---|---|
+| `RenovationLevel` | Literal `"None"` → `"Absent"` (same meaning: `RenovationCount == 0`) so default `pd.read_csv` no longer parses it as NaN. API/replay must call `standardize_rows()` to apply the same mapping. | `string` (enum) | `{"Absent", "Minor", "Major"}` |
+| `HasGarage` | **New** flag, `1` if `GarageArea > 0` else `0`; added because `GarageYrBlt` of garage-less homes is set to `YearBuilt`. | `int64` | `{0, 1}` |
+| `RemodYearCensored` | **New** flag, `1` if `YearBuilt < 1950` and `YearRemodAdd == 1950` (Ames records pre-1950 remodels as 1950). | `int64` | `{0, 1}` |
+| `Utilities` | **Dropped** (100% `AllPub` on train). | — | — |
