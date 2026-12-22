@@ -13,3 +13,5 @@ Kiểm tra dựa trên bảng sạch Module 3 v1.1.0, commit f4f1cda và các k�
 **Kết quả kỹ thuật:** 24/24 test toàn repo đạt, trong đó 6 test cho Module 4. Cả 4 ô code của notebook chạy hoàn tất. Lệnh kiểm tra riêng là `python -m unittest discover -s tests -p test_preprocessing.py -v`. Bộ test toàn repo cần các CSV raw Kaggle như ở Module 3.
 
 **Bàn giao T025:** Dùng `training_data()`, `development_folds()` và `build_regressor()` từ pipeline này để giữ các fold nhất quán. Pipeline đã fit xuất được tên và thứ tự cột bằng `get_feature_names_out()`. Kiểm thử xác nhận tên cột và dự báo giữ nguyên sau khi tải lại mô hình từ joblib. Quyền truy cập nhãn ở bảng ghép nguồn vẫn thuộc T012. T007 cần xác nhận schema trước khi tích hợp API. M4 review T020, T022 và T023, M1 review T021, và M3 review T024 theo tracker.
+
+Nh?n gi? c?a calibration, test v? replay ?? t?ng c? th? truy c?p qua b?ng gh?p c?ng khai. Nh?m kh?ng s? d?ng c?c nh?n n?y ?? ch?n ho?c ?i?u ch?nh m? h?nh.
