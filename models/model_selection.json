@@ -1,0 +1,9 @@
+{
+  "chosen_model": "xgboost",
+  "criterion": "lowest mean CV RMSE; MAE then name as tie breakers",
+  "split_version": "1.0.0",
+  "seed": 42,
+  "folds": 5,
+  "train_n": 874,
+  "positive_prediction_policy": "clip at zero for metrics and inference"
+}

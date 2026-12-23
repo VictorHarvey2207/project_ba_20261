@@ -1,0 +1,22 @@
+{
+  "chosen_model": "xgboost",
+  "criterion": "lowest mean CV RMSE; MAE then name as tie breakers",
+  "split_version": "1.0.0",
+  "seed": 42,
+  "folds": 5,
+  "train_n": 874,
+  "positive_prediction_policy": "clip at zero for metrics and inference",
+  "model_version": "1.0.0",
+  "schema_version": "module4-1.0",
+  "training_source_commit": "43085db07a7b608a42e57d4e078276dc0821db2d",
+  "model_sha256": "19ee470ecd2ab5272719b7686f2236cb5d02b525f978873388936df0468ffa61",
+  "clean_data_sha256": "94dbac63f1235246419147229cfb56ab0d8c02f283a9c8756a1d81bc5455e754",
+  "python": "3.14.6",
+  "dependencies": {
+    "numpy": "2.5.1",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "joblib": "1.6.0"
+  }
+}
