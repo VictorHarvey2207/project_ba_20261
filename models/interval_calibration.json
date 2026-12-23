@@ -1,0 +1,11 @@
+{
+  "model_version": "1.0.0",
+  "model_sha256": "19ee470ecd2ab5272719b7686f2236cb5d02b525f978873388936df0468ffa61",
+  "alpha": 0.1,
+  "n_cal": 187,
+  "k": 170,
+  "q_USD": 43202.125,
+  "lower_bound": "max(0, prediction-q)",
+  "upper_bound": "prediction+q",
+  "prediction_policy": "max(0, prediction)"
+}

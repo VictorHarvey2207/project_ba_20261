@@ -1,0 +1,156 @@
+{
+  "selection_commit": "66c526c20d87023bf369f5fe0dbe150d3d7cc038",
+  "model_sha256": "19ee470ecd2ab5272719b7686f2236cb5d02b525f978873388936df0468ffa61",
+  "model_version": "1.0.0",
+  "split_version": "1.0.0",
+  "test": {
+    "MAE_USD": 16777.634765625,
+    "RMSE_USD": 23417.187533946086,
+    "MAPE_pct": 9.125678051092951,
+    "R2": 0.8994725942611694,
+    "within_15_pct": 81.28342245989305,
+    "cost_over_1_5": 20890.28873871992,
+    "cost_under_1_5": 21053.798723679814,
+    "n": 187,
+    "coverage_pct": 93.58288770053476,
+    "mean_width_USD": 86404.2421875,
+    "over_15_pct": 11.229946524064172,
+    "under_15_pct": 7.4866310160427805,
+    "mean_residual_USD": 327.0199699197861
+  },
+  "segments_min_n_5": [
+    {
+      "field": "Neighborhood",
+      "segment": "BrkSide",
+      "n": 8,
+      "MAE_USD": 13401.97119140625,
+      "mean_residual_USD": 9293.95166015625
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "CollgCr",
+      "n": 19,
+      "MAE_USD": 21555.909539473683,
+      "mean_residual_USD": -2235.8667763157896
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "Crawfor",
+      "n": 6,
+      "MAE_USD": 16638.32421875,
+      "mean_residual_USD": 2253.96484375
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "Edwards",
+      "n": 13,
+      "MAE_USD": 12527.912560096154,
+      "mean_residual_USD": 5575.276141826923
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "Gilbert",
+      "n": 8,
+      "MAE_USD": 13423.501953125,
+      "mean_residual_USD": 1104.787109375
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "Mitchel",
+      "n": 10,
+      "MAE_USD": 10634.0453125,
+      "mean_residual_USD": 6545.7984375
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "NAmes",
+      "n": 26,
+      "MAE_USD": 9463.516225961539,
+      "mean_residual_USD": 4485.649639423077
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "NWAmes",
+      "n": 13,
+      "MAE_USD": 16143.568509615385,
+      "mean_residual_USD": 2442.3377403846152
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "NoRidge",
+      "n": 5,
+      "MAE_USD": 28209.459375,
+      "mean_residual_USD": 17811.284375
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "NridgHt",
+      "n": 13,
+      "MAE_USD": 27888.337740384617,
+      "mean_residual_USD": -6047.5661057692305
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "OldTown",
+      "n": 11,
+      "MAE_USD": 14845.794744318182,
+      "mean_residual_USD": -9240.196732954546
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "Sawyer",
+      "n": 11,
+      "MAE_USD": 17756.077414772728,
+      "mean_residual_USD": -2073.5390625
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "SawyerW",
+      "n": 8,
+      "MAE_USD": 11259.052734375,
+      "mean_residual_USD": -9264.251953125
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "Somerst",
+      "n": 10,
+      "MAE_USD": 14853.7265625,
+      "mean_residual_USD": -2136.7421875
+    },
+    {
+      "field": "Neighborhood",
+      "segment": "Timber",
+      "n": 9,
+      "MAE_USD": 21290.088541666668,
+      "mean_residual_USD": 9127.477430555555
+    },
+    {
+      "field": "BldgType",
+      "segment": "1Fam",
+      "n": 155,
+      "MAE_USD": 16949.322026209677,
+      "mean_residual_USD": 838.4003024193548
+    },
+    {
+      "field": "BldgType",
+      "segment": "2FmCon",
+      "n": 5,
+      "MAE_USD": 17110.215625,
+      "mean_residual_USD": -7942.678125
+    },
+    {
+      "field": "BldgType",
+      "segment": "Duplx",
+      "n": 10,
+      "MAE_USD": 24117.553125,
+      "mean_residual_USD": -9092.534375
+    },
+    {
+      "field": "BldgType",
+      "segment": "TwnhsE",
+      "n": 13,
+      "MAE_USD": 12341.724158653846,
+      "mean_residual_USD": 2979.662860576923
+    }
+  ]
+}

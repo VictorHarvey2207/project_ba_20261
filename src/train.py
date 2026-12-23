@@ -1,4 +1,4 @@
-﻿"""Cross-validate candidate models using development train only."""
+"""Cross-validate candidate models using development train only."""
 import json
 import warnings
 from pathlib import Path
@@ -48,6 +48,8 @@ def candidates():
 
 
 def main():
+    if (ROOT / "models/model_selection.json").exists() or (ROOT / "reports/final_evaluation.json").exists():
+        raise RuntimeError("A model selection already exists; run a new study in a separate workspace.")
     clean = load_clean_data(ROOT / "data/processed/clean_data.csv")
     X, y = training_data(clean)
     folds = list(development_folds().split(X))
