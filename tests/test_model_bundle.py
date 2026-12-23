@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -41,6 +41,18 @@ class TestModelBundle(unittest.TestCase):
         self.assertTrue((a >= 0).all())
         expected = self.model.named_steps["preprocess"].get_feature_names_out()
         self.assertEqual(len(expected), len(set(expected)))
+        self.assertEqual(list(self.X.columns), self.meta["raw_input_fields"])
+        self.assertEqual(expected.tolist(), self.meta["transformed_feature_names"])
+
+    def test_residual_bands_reconcile_with_frozen_test_report(self):
+        report = json.loads((ROOT / "reports/final_evaluation.json").read_text())
+        bands = pd.read_csv(ROOT / "reports/residual_by_price_band.csv")
+        self.assertEqual(bands.n.sum(), report["test"]["n"])
+        self.assertGreaterEqual(bands.n.min(), 5)
+        self.assertAlmostEqual(np.average(bands.MAE_USD, weights=bands.n),
+                               report["test"]["MAE_USD"], delta=0.001)
+        self.assertAlmostEqual(np.average(bands.mean_residual_USD, weights=bands.n),
+                               report["test"]["mean_residual_USD"], delta=0.001)
 
     def test_metric_formulas_and_prediction_clipping(self):
         outcome = scores([100, 200], [120, -10])

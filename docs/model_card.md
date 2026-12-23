@@ -9,3 +9,5 @@ Calibration dùng 187 dòng riêng. Split conformal với alpha 0,1, k=170 và q
 Trên 187 dòng test đã khóa, MAE 16.777,63 USD, RMSE 23.417,19 USD, MAPE 9,13%, R² 0,8995, 81,28% dự đoán trong ±15% và coverage 93,58%. Kết quả là đánh giá lịch sử trên mẫu giữ lại, không bảo đảm kết quả cho thời điểm hoặc thị trường khác. Dữ liệu synthetic chỉ là kịch bản, không chứng minh tác động nhân quả. [Báo cáo test](../reports/final_evaluation.md).
 
 Ablation được chạy sau test để mô tả, không làm thay đổi mô hình đã khóa. Ghi chú rủi ro theo T012: nhãn giữ lại từng có thể truy cập trên repo; nhóm không sử dụng chúng để lựa chọn hay điều chỉnh mô hình.
+
+Nhóm giá dự đoán cao nhất có MAE 32.137 USD trên 37 quan sát. Coverage 93,58% đi cùng độ rộng khoảng trung bình 86.404 USD. Xem [chẩn đoán residual và phân khúc giá](../reports/final_evaluation.md#chẩn-đoán-residual-và-so-sánh-baseline).

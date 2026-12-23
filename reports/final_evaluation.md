@@ -21,4 +21,19 @@ Những con số trên đạt các ngưỡng đề xuất trong README trên m�
 
 [File tổng hợp](final_evaluation.json) ghi thêm sai số trung bình và MAE theo neighborhood và loại nhà, chỉ hiển thị nhóm có ít nhất 5 quan sát. Nhãn test đã từng công khai qua bảng ghép, nên tính độc lập cần được diễn giải cùng lịch sử truy cập.
 
-Lần chạy test duy nhất đã lưu metric tổng hợp nhưng chưa lưu residual hoặc dự đoán theo dòng. Vì vậy chưa thể tạo biểu đồ residual từ lần chạy đó. Cần quyết định với nhóm cách bổ sung evidence trước khi coi T032 và gate G2 hoàn tất. Không chạy lại test tùy tiện hay điều chỉnh mô hình dựa vào kết quả này.
+## Chẩn đoán residual và so sánh baseline
+
+Lần chạy ban đầu chỉ lưu chỉ số tổng hợp. Lần tái tạo chẩn đoán dùng đúng artifact đã khóa, cùng 187 ID test và cùng hệ số calibration để vẽ biểu đồ. Tất cả chỉ số đã công bố được tái tạo trong sai số số học. Mô hình được giữ nguyên trong quá trình tái tạo.
+
+[Biểu đồ residual](residual_diagnostics.png) gồm giá thực so với giá dự đoán, residual so với giá dự đoán và histogram residual. Hai biểu đồ đầu biểu diễn giá trị trung bình của năm nhóm sắp theo giá dự đoán, mỗi nhóm có 37 hoặc 38 dòng. Histogram hiển thị số đếm theo khoảng. [Bảng theo nhóm giá](residual_by_price_band.csv) ghi số quan sát, MAE và sai số có dấu.
+
+Nhóm giá dự đoán cao nhất có MAE **32.137 USD**, so với **10.983–14.781 USD** ở bốn nhóm còn lại. Giá dự đoán của nhóm cao nhất lớn hơn giá thực trung bình **4.655 USD**. Các giá trị này mô tả mẫu test lịch sử và hữu ích khi trình bày giới hạn theo phân khúc.
+
+| Chỉ số test | XGBoost đã khóa | Baseline trung vị train |
+|---|---:|---:|
+| MAE | 16.778 USD | 54.646 USD |
+| RMSE | 23.417 USD | 77.665 USD |
+| MAPE | 9,13% | 29,81% |
+| R² | 0,8995 | −0,1058 |
+
+[Baseline test](test_baseline.json) dự đoán bằng trung vị của toàn bộ development train. Baseline cố định được tính trong lần tái tạo bằng chứng để so sánh với mô hình đã chọn.
