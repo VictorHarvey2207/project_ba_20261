@@ -1,0 +1,5 @@
+batch,status,n_labelled,MAE_USD,RMSE_USD,coverage_pct
+normal_1,ok,106,16788.29,26847.91,95.28
+normal_2,ok,106,16433.1,25459.1,90.57
+shift_1,review_retraining,70,19143.32,30604.32,94.29
+shift_2,review_retraining,70,19845.35,29817.43,87.14

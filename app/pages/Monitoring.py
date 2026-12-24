@@ -1,0 +1,48 @@
+"""Dashboard over reports/monitoring/summary.json (written by python -m src.monitor)."""
+import json
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+SUMMARY = Path(__file__).resolve().parents[2] / "reports/monitoring/summary.json"
+
+st.set_page_config(page_title="Monitoring", page_icon="📈", layout="wide")
+st.title("Model monitoring")
+st.caption("Historical replay simulation, not live market data.")
+if not SUMMARY.exists():
+    st.info("No report yet. Run `python -m src.replay` and then `python -m src.monitor`.")
+    st.stop()
+
+summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
+rolling = summary["rolling"]
+
+
+def money(value):
+    return "N/A" if value is None else f"${value:,.0f}"
+
+
+columns = st.columns(4)
+columns[0].metric("Predictions", summary["n_predictions"])
+columns[1].metric("Rolling MAE", money(rolling["MAE_USD"]), help=f"Baseline {money(summary['baseline']['MAE_USD'])}")
+columns[2].metric("Rolling RMSE", money(rolling["RMSE_USD"]), help=f"Baseline {money(summary['baseline']['RMSE_USD'])}")
+columns[3].metric("Interval coverage",
+                  "N/A" if rolling["coverage_pct"] is None else f"{rolling['coverage_pct']:.1f}%")
+for alert in rolling["alerts"]:
+    st.error(alert)
+
+st.subheader("Batches")
+batches = summary["batches"]
+st.dataframe(pd.DataFrame([
+    {"batch": b["batch"], "n": b["n"], "status": b["status"],
+     "drifted": ", ".join(b["drifted_features"]), "reasons": "; ".join(b["reasons"]), **b["performance"]}
+    for b in batches
+]), hide_index=True)
+
+st.subheader("Feature drift (PSI)")
+psi = pd.DataFrame({b["batch"]: {r["feature"]: r["psi"] for r in b["drift"]} for b in batches})
+st.dataframe(psi)
+st.caption(
+    f"Alert at PSI ≥ {summary['policy']['psi_alert']} on key features. ReferenceYear, ReferenceMonth, "
+    "LocalInterestRate and distances are shown for context only."
+)

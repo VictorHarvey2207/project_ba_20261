@@ -70,6 +70,14 @@ class TestApi(unittest.TestCase):
         missing = {k: v for k, v in PAYLOAD.items() if k != "living_area"}
         self.assertEqual(self.client.post("/predict", json=missing).status_code, 422)
 
+    def test_rejected_requests_are_counted_without_content(self):
+        path = self.log.with_name("invalid_requests.jsonl")
+        before = len(path.read_text().splitlines()) if path.exists() else 0
+        self.post(living_area=-1)
+        lines = path.read_text().splitlines()
+        self.assertEqual(len(lines), before + 1)
+        self.assertEqual(list(json.loads(lines[-1])), ["timestamp_utc"])
+
     def test_context_defaults_and_warnings(self):
         result = self.post().json()
         self.assertEqual(result["model_inputs"]["RenovationLevel"], "None")

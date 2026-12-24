@@ -1,0 +1,501 @@
+{
+  "model_versions": [
+    "1.0.0"
+  ],
+  "n_predictions": 352,
+  "n_invalid_requests": 0,
+  "invalid_rate": 0.0,
+  "rejected_feedback": {
+    "unknown_id": 0,
+    "invalid_price": 0,
+    "duplicate": 0,
+    "conflicting": 0
+  },
+  "baseline": {
+    "MAE_USD": 16777.63,
+    "RMSE_USD": 23417.19
+  },
+  "policy": {
+    "psi_alert": 0.25,
+    "error_increase": 0.2,
+    "coverage_min": 0.85,
+    "invalid_rate_max": 0.05,
+    "consecutive_drift_batches": 2,
+    "min_drift_n": 50,
+    "min_label_n": 50,
+    "window": 50
+  },
+  "rolling": {
+    "n_labelled": 50,
+    "MAE_USD": 19766.85,
+    "RMSE_USD": 30303.82,
+    "coverage_pct": 88.0,
+    "alerts": [
+      "RMSE_USD 30,304 is above 28,101"
+    ]
+  },
+  "batches": [
+    {
+      "batch": "normal_1",
+      "n": 106,
+      "status": "ok",
+      "reasons": [],
+      "drifted_features": [],
+      "performance": {
+        "n_labelled": 106,
+        "MAE_USD": 16788.29,
+        "RMSE_USD": 26847.91,
+        "coverage_pct": 95.28
+      },
+      "drift": [
+        {
+          "feature": "GrLivArea",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0347,
+          "drift": false
+        },
+        {
+          "feature": "LotArea",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0732,
+          "drift": false
+        },
+        {
+          "feature": "TotalBsmtSF",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0142,
+          "drift": false
+        },
+        {
+          "feature": "OverallQual",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0248,
+          "drift": false
+        },
+        {
+          "feature": "YearBuilt",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0717,
+          "drift": false
+        },
+        {
+          "feature": "GarageCars",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0205,
+          "drift": false
+        },
+        {
+          "feature": "Neighborhood",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0641,
+          "drift": false
+        },
+        {
+          "feature": "BldgType",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0186,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceYear",
+          "key_feature": false,
+          "n": 106,
+          "psi": 2.3612,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceMonth",
+          "key_feature": false,
+          "n": 106,
+          "psi": 1.6214,
+          "drift": false
+        },
+        {
+          "feature": "LocalInterestRate",
+          "key_feature": false,
+          "n": 106,
+          "psi": 1.3243,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToSchool",
+          "key_feature": false,
+          "n": 106,
+          "psi": 0.0272,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToHospital",
+          "key_feature": false,
+          "n": 106,
+          "psi": 0.0459,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToTransit",
+          "key_feature": false,
+          "n": 106,
+          "psi": 0.0159,
+          "drift": false
+        }
+      ]
+    },
+    {
+      "batch": "normal_2",
+      "n": 106,
+      "status": "ok",
+      "reasons": [],
+      "drifted_features": [],
+      "performance": {
+        "n_labelled": 106,
+        "MAE_USD": 16433.1,
+        "RMSE_USD": 25459.1,
+        "coverage_pct": 90.57
+      },
+      "drift": [
+        {
+          "feature": "GrLivArea",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0321,
+          "drift": false
+        },
+        {
+          "feature": "LotArea",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0274,
+          "drift": false
+        },
+        {
+          "feature": "TotalBsmtSF",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0221,
+          "drift": false
+        },
+        {
+          "feature": "OverallQual",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0282,
+          "drift": false
+        },
+        {
+          "feature": "YearBuilt",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0518,
+          "drift": false
+        },
+        {
+          "feature": "GarageCars",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.002,
+          "drift": false
+        },
+        {
+          "feature": "Neighborhood",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0356,
+          "drift": false
+        },
+        {
+          "feature": "BldgType",
+          "key_feature": true,
+          "n": 106,
+          "psi": 0.0326,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceYear",
+          "key_feature": false,
+          "n": 106,
+          "psi": 2.3612,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceMonth",
+          "key_feature": false,
+          "n": 106,
+          "psi": 2.31,
+          "drift": false
+        },
+        {
+          "feature": "LocalInterestRate",
+          "key_feature": false,
+          "n": 106,
+          "psi": 2.1475,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToSchool",
+          "key_feature": false,
+          "n": 106,
+          "psi": 0.0198,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToHospital",
+          "key_feature": false,
+          "n": 106,
+          "psi": 0.018,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToTransit",
+          "key_feature": false,
+          "n": 106,
+          "psi": 0.0123,
+          "drift": false
+        }
+      ]
+    },
+    {
+      "batch": "shift_1",
+      "n": 70,
+      "status": "review_retraining",
+      "reasons": [
+        "RMSE_USD 30,604 is above 28,101"
+      ],
+      "drifted_features": [
+        "GrLivArea"
+      ],
+      "performance": {
+        "n_labelled": 70,
+        "MAE_USD": 19143.32,
+        "RMSE_USD": 30604.32,
+        "coverage_pct": 94.29
+      },
+      "drift": [
+        {
+          "feature": "GrLivArea",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.7727,
+          "drift": true
+        },
+        {
+          "feature": "LotArea",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0947,
+          "drift": false
+        },
+        {
+          "feature": "TotalBsmtSF",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0425,
+          "drift": false
+        },
+        {
+          "feature": "OverallQual",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.1002,
+          "drift": false
+        },
+        {
+          "feature": "YearBuilt",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0722,
+          "drift": false
+        },
+        {
+          "feature": "GarageCars",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0223,
+          "drift": false
+        },
+        {
+          "feature": "Neighborhood",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0576,
+          "drift": false
+        },
+        {
+          "feature": "BldgType",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0413,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceYear",
+          "key_feature": false,
+          "n": 70,
+          "psi": 2.1342,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceMonth",
+          "key_feature": false,
+          "n": 70,
+          "psi": 1.4585,
+          "drift": false
+        },
+        {
+          "feature": "LocalInterestRate",
+          "key_feature": false,
+          "n": 70,
+          "psi": 1.2157,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToSchool",
+          "key_feature": false,
+          "n": 70,
+          "psi": 0.0134,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToHospital",
+          "key_feature": false,
+          "n": 70,
+          "psi": 0.0335,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToTransit",
+          "key_feature": false,
+          "n": 70,
+          "psi": 0.0419,
+          "drift": false
+        }
+      ]
+    },
+    {
+      "batch": "shift_2",
+      "n": 70,
+      "status": "review_retraining",
+      "reasons": [
+        "RMSE_USD 29,817 is above 28,101",
+        "drift in two consecutive batches: GrLivArea"
+      ],
+      "drifted_features": [
+        "GrLivArea"
+      ],
+      "performance": {
+        "n_labelled": 70,
+        "MAE_USD": 19845.35,
+        "RMSE_USD": 29817.43,
+        "coverage_pct": 87.14
+      },
+      "drift": [
+        {
+          "feature": "GrLivArea",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.7877,
+          "drift": true
+        },
+        {
+          "feature": "LotArea",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0386,
+          "drift": false
+        },
+        {
+          "feature": "TotalBsmtSF",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0579,
+          "drift": false
+        },
+        {
+          "feature": "OverallQual",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.1347,
+          "drift": false
+        },
+        {
+          "feature": "YearBuilt",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0758,
+          "drift": false
+        },
+        {
+          "feature": "GarageCars",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0958,
+          "drift": false
+        },
+        {
+          "feature": "Neighborhood",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0637,
+          "drift": false
+        },
+        {
+          "feature": "BldgType",
+          "key_feature": true,
+          "n": 70,
+          "psi": 0.0518,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceYear",
+          "key_feature": false,
+          "n": 70,
+          "psi": 2.1342,
+          "drift": false
+        },
+        {
+          "feature": "ReferenceMonth",
+          "key_feature": false,
+          "n": 70,
+          "psi": 2.2541,
+          "drift": false
+        },
+        {
+          "feature": "LocalInterestRate",
+          "key_feature": false,
+          "n": 70,
+          "psi": 2.1577,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToSchool",
+          "key_feature": false,
+          "n": 70,
+          "psi": 0.0588,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToHospital",
+          "key_feature": false,
+          "n": 70,
+          "psi": 0.0166,
+          "drift": false
+        },
+        {
+          "feature": "DistanceToTransit",
+          "key_feature": false,
+          "n": 70,
+          "psi": 0.0393,
+          "drift": false
+        }
+      ]
+    }
+  ],
+  "unreadable_log_lines": 0
+}
