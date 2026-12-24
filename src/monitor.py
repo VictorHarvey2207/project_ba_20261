@@ -160,6 +160,20 @@ def performance_alerts(result, baseline):
     return alerts
 
 
+def rolling_series(evidence, window=POLICY["window"]):
+    """MAE and RMSE of the last `window` labelled predictions, after each new label."""
+    data = evidence.dropna(subset=["actual_price_usd"])
+    data = data.sort_values("timestamp_utc", kind="stable").reset_index(drop=True)
+    error = data["estimated_price"] - data["actual_price_usd"]
+    series = pd.DataFrame({
+        "n_labels": np.arange(1, len(data) + 1),
+        "batch": data["batch"],
+        "MAE_USD": error.abs().rolling(window).mean(),
+        "RMSE_USD": np.sqrt((error ** 2).rolling(window).mean()),
+    })
+    return series.dropna().round(2)
+
+
 def analyse(predictions, feedback, reference, baseline, invalid_requests=0):
     """Evaluate each batch in order of its first prediction, then the rolling window."""
     matched, rejected = match_feedback(predictions, feedback)
@@ -269,8 +283,9 @@ def main():
     pd.DataFrame(
         [{"batch": b["batch"], "status": b["status"], **b["performance"]} for b in summary["batches"]]
     ).to_csv(args.output / "performance.csv", index=False)
-    evidence_table(predictions_table(records), feedback).to_csv(
-        args.output / "prediction_export.csv", index=False)
+    evidence = evidence_table(predictions_table(records), feedback)
+    evidence.to_csv(args.output / "prediction_export.csv", index=False)
+    rolling_series(evidence).to_csv(args.output / "rolling.csv", index=False)
     for batch in summary["batches"]:
         print(batch["batch"], batch["n"], batch["status"], batch["performance"]["MAE_USD"],
               batch["drifted_features"], batch["reasons"])

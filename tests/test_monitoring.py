@@ -72,6 +72,14 @@ class TestMonitoring(unittest.TestCase):
         self.assertEqual(len(table), 3)
         self.assertEqual(int(table["actual_price_usd"].isna().sum()), 1)
 
+    def test_rolling_series_uses_only_labelled_window(self):
+        data = self.batch(self.reference.head(7), "a", 1)
+        table = monitor.evidence_table(data, self.feedback(data.head(6), [101000] * 3 + [103000] * 3))
+        series = monitor.rolling_series(table, window=3)
+        self.assertEqual(series["n_labels"].tolist(), [3, 4, 5, 6])
+        self.assertEqual(series["MAE_USD"].iloc[0], 1000)
+        self.assertEqual(series["MAE_USD"].iloc[-1], 3000)
+
     def test_invalid_rate_alert(self):
         data = self.batch(self.reference.head(10), "a", 1)
         result = monitor.analyse(data, self.feedback(data.head(0), []), self.reference, BASELINE, 5)

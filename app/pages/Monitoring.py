@@ -31,6 +31,23 @@ columns[3].metric("Interval coverage",
 for alert in rolling["alerts"]:
     st.error(alert)
 
+series_path = SUMMARY.with_name("rolling.csv")
+if series_path.exists():
+    series = pd.read_csv(series_path)
+    window = summary["policy"]["window"]
+    st.subheader("Rolling error as labels arrive")
+    for metric, column in zip(("MAE_USD", "RMSE_USD"), st.columns(2)):
+        limit = summary["baseline"][metric] * (1 + summary["policy"]["error_increase"])
+        chart = series.set_index("n_labels")[[metric]].assign(alert_limit=limit)
+        column.markdown(f"**{metric.split('_')[0]} (USD), last {window} labels**")
+        column.line_chart(chart, x_label="Labelled predictions", color=["#1f77b4", "#d62728"])
+    starts = series.groupby("batch", sort=False)["n_labels"].min()
+    st.caption(
+        "Red line: alert limit (baseline + 20%). Batches start at: "
+        + ", ".join(f"{name} {start}" for name, start in starts.items())
+        + ". Order is prediction time in the replay simulation."
+    )
+
 st.subheader("Batches")
 batches = summary["batches"]
 st.dataframe(pd.DataFrame([

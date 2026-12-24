@@ -43,6 +43,8 @@ used for selection, and compare with the current version before replacing it.
 
 - The shifted batches reuse homes from the normal batches; they are a scenario, not new evidence.
 - Larger homes cost more, so their dollar errors are larger even if relative error is unchanged.
-- A 50-row window is noisy.
+- A 50-row window is noisy: in the deployed replay its MAE and RMSE cross the alert limit at times
+  even inside the normal batches. Do not act on one window; use the batch result. The team should
+  decide on a longer window or a persistence rule and validate it on new data.
 - Replay is a simulation run locally; repeat it against the deployed URL (`--url`) once available.
 - Free hosting may erase log files on restart.
