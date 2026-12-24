@@ -1,0 +1,12 @@
+# Render Blueprint for the API. The UI is deployed on Streamlit Community Cloud.
+services:
+  - type: web
+    name: ames-house-price-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.6

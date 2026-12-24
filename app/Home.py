@@ -4,7 +4,6 @@ import os
 import requests
 import streamlit as st
 
-API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/")
 NEIGHBORHOODS = (
     "Blmngtn Blueste BrDale BrkSide ClearCr CollgCr Crawfor Edwards Gilbert IDOTRR MeadowV "
     "Mitchel NAmes NPkVill NWAmes NoRidge NridgHt OldTown SWISU Sawyer SawyerW Somerst StoneBr "
@@ -15,7 +14,21 @@ BUILDING_TYPES = {
     "Townhouse (end unit)": "TwnhsE", "Townhouse (inside unit)": "TwnhsI",
 }
 
+
+
+def api_url():
+    """Environment variable first, then Streamlit secrets, then the local API."""
+    value = os.getenv("API_URL")
+    if not value:
+        try:
+            value = st.secrets.get("API_URL")
+        except FileNotFoundError:
+            value = None
+    return (value or "http://localhost:8000").rstrip("/")
+
+
 st.set_page_config(page_title="Ames Home Valuation", page_icon="🏠")
+API_URL = api_url()
 st.title("Ames Home Valuation")
 st.caption(
     "Estimates historical sale prices (USD) in Ames, Iowa, 2006-2010. "
@@ -56,7 +69,7 @@ if submitted:
         "garage_cars": int(garage), "reference_year": year, "reference_month": month,
     }
     try:
-        response = requests.post(f"{API_URL}/predict", json=payload, timeout=60)
+        response = requests.post(f"{API_URL}/predict", json=payload, timeout=120)
     except requests.RequestException:
         st.error("Cannot reach the valuation API. Check that it is running and try again.")
         st.stop()
