@@ -216,7 +216,33 @@ def html_report(summary):
         parts += [f"<h2>{html.escape(batch['batch'])}: {batch['status']}</h2>",
                   f"<p>{html.escape('; '.join(batch['reasons']) or 'No retraining reason.')}</p>",
                   table([batch["performance"]]), table(batch["drift"])]
+    parts += [
+        "<h2>Method</h2><ul>",
+        "<li>Reference: training inputs of the deployed model version.</li>",
+        "<li>PSI: numeric features in training quintiles; categories under 5% of training pooled as "
+        "one bin; values never seen in training have their own bin; add-half smoothing.</li>",
+        f"<li>Drift needs at least {POLICY['min_drift_n']} rows and error at least "
+        f"{POLICY['min_label_n']} matched labels, otherwise N/A.</li></ul>",
+        "<h2>Limitations</h2><ul>",
+        "<li>Historical replay simulation, not live market data.</li>",
+        "<li>Shifted batches reuse replay homes; they are a scenario, not new evidence.</li>",
+        "<li>Dollar errors grow with house price, so compare percentage error before concluding "
+        "that the model got worse.</li>",
+        "<li>Calendar, interest rate and distances are shown but never trigger an alert.</li></ul>",
+    ]
     return "\n".join(parts)
+
+
+def evidence_table(predictions, feedback):
+    """Predictions with their delayed prices, without the property inputs."""
+    columns = ["prediction_id", "batch", "timestamp_utc", "model_version",
+               "estimated_price", "lower_bound", "upper_bound"]
+    matched, _ = match_feedback(predictions, feedback)
+    extra = [c for c in ("revealed_at_utc", "source") if c in feedback]
+    labels = feedback.drop_duplicates("prediction_id")[["prediction_id", *extra]]
+    return (predictions[columns]
+            .merge(matched[["prediction_id", "actual_price_usd"]], on="prediction_id", how="left")
+            .merge(labels, on="prediction_id", how="left"))
 
 
 def main():
@@ -243,6 +269,8 @@ def main():
     pd.DataFrame(
         [{"batch": b["batch"], "status": b["status"], **b["performance"]} for b in summary["batches"]]
     ).to_csv(args.output / "performance.csv", index=False)
+    evidence_table(predictions_table(records), feedback).to_csv(
+        args.output / "prediction_export.csv", index=False)
     for batch in summary["batches"]:
         print(batch["batch"], batch["n"], batch["status"], batch["performance"]["MAE_USD"],
               batch["drifted_features"], batch["reasons"])

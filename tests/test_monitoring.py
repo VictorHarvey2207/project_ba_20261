@@ -66,6 +66,12 @@ class TestMonitoring(unittest.TestCase):
         self.assertEqual(matched["prediction_id"].tolist(), ["a-0"])
         self.assertEqual(rejected, {"unknown_id": 1, "invalid_price": 1, "duplicate": 1, "conflicting": 2})
 
+    def test_evidence_keeps_unlabelled_predictions(self):
+        data = self.batch(self.reference.head(3), "a", 1)
+        table = monitor.evidence_table(data, self.feedback(data.head(2), 100000))
+        self.assertEqual(len(table), 3)
+        self.assertEqual(int(table["actual_price_usd"].isna().sum()), 1)
+
     def test_invalid_rate_alert(self):
         data = self.batch(self.reference.head(10), "a", 1)
         result = monitor.analyse(data, self.feedback(data.head(0), []), self.reference, BASELINE, 5)

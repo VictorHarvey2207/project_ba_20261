@@ -546,3 +546,12 @@
     </tr>
   </tbody>
 </table>
+<h2>Method</h2><ul>
+<li>Reference: training inputs of the deployed model version.</li>
+<li>PSI: numeric features in training quintiles; categories under 5% of training pooled as one bin; values never seen in training have their own bin; add-half smoothing.</li>
+<li>Drift needs at least 50 rows and error at least 50 matched labels, otherwise N/A.</li></ul>
+<h2>Limitations</h2><ul>
+<li>Historical replay simulation, not live market data.</li>
+<li>Shifted batches reuse replay homes; they are a scenario, not new evidence.</li>
+<li>Dollar errors grow with house price, so compare percentage error before concluding that the model got worse.</li>
+<li>Calendar, interest rate and distances are shown but never trigger an alert.</li></ul>
