@@ -2,7 +2,14 @@
 
 **Intro to Business Analytics | Nhóm 5 thành viên | Project blueprint v0.1**
 
-> Đây là bộ thiết kế và điều phối dự án, chưa phải ứng dụng chạy được. Mọi kết quả số, URL deploy và trạng thái thực nghiệm phải do nhóm xác minh. Tất cả code nộp phải do thành viên tự viết theo Project Announcement §6; agent chỉ hỗ trợ học, lập kế hoạch, review, giải thích lỗi và gợi ý test, không tự tạo code nộp thay nhóm. Hỏi giảng viên trước nếu muốn dùng agent để sinh/chỉnh code.
+> Phần dưới là bộ thiết kế và điều phối dự án. Mọi kết quả số, URL deploy và trạng thái thực nghiệm phải do nhóm xác minh. Tất cả code nộp phải do thành viên tự viết theo Project Announcement §6; agent chỉ hỗ trợ học, lập kế hoạch, review, giải thích lỗi và gợi ý test, không tự tạo code nộp thay nhóm. Hỏi giảng viên trước nếu muốn dùng agent để sinh/chỉnh code.
+
+## Bản demo
+
+- Giao diện: https://projectba20261-hpl8mddzujoq4tw5k5rkzf.streamlit.app/
+- API: https://ames-house-price-api-auvb.onrender.com/docs (gói miễn phí, lần gọi đầu có thể chậm)
+- Báo cáo giám sát: [reports/monitoring_report.md](reports/monitoring_report.md)
+- Ảnh demo: [reports/figures/demo](reports/figures/demo/README.md)
 
 ## 1. Mục tiêu và phạm vi
 
