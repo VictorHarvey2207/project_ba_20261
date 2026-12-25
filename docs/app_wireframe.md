@@ -22,9 +22,12 @@ Estimated price | range | asking-price comparison | warnings | model version, pr
 
 Error states: API unreachable, invalid input (field and reason), other API error.
 
+Areas keep their physical size when the unit changes. After an estimate, the page lists the simulated
+context values that were used. Neighborhoods show full names; API codes are unchanged.
+
 ## Monitoring page (`app/pages/Monitoring.py`)
 
-Counts, rolling MAE/RMSE/coverage, alerts, batch table, PSI table. Shows the last committed report.
+Model version, invalid-request rate, scenario note, counts, rolling MAE/RMSE/coverage and chart, alerts, batch table, PSI table. Shows the last committed report.
 
 ## Flow
 
