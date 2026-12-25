@@ -8,7 +8,6 @@ homes (shifted composition). Inputs and prices stay paired; no value is modified
 """
 import argparse
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -80,16 +79,24 @@ def main():
                 logged.append(record)
                 manifest.append({"batch": name, "Id": int(row["Id"]), "prediction_id": record["prediction_id"]})
 
-    # Prices are read only now, after every prediction has been recorded.
-    prices = pd.read_csv(ROOT / "data/processed/merged_data.csv", usecols=["Id", "SalePrice"])
-    feedback = pd.DataFrame(manifest).merge(prices, on="Id", validate="many_to_one")
-    feedback = feedback.rename(columns={"SalePrice": "actual_price_usd"})
-    feedback["revealed_at_utc"] = datetime.now(timezone.utc).isoformat()
-    feedback["source"] = "replay_simulation"
+    if not logged:
+        raise SystemExit("No replay predictions accepted by the API.")
 
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "prediction_logs.jsonl").open("w", encoding="utf-8") as sink:
         sink.writelines(json.dumps(record) + "\n" for record in logged)
+
+    # Read held-out prices only after saving every prediction.
+    prices = pd.read_csv(ROOT / "data/processed/merged_data.csv", usecols=["Id", "SalePrice"])
+    feedback = pd.DataFrame(manifest).merge(prices, on="Id", validate="many_to_one")
+    feedback = feedback.rename(columns={"SalePrice": "actual_price_usd"})
+    # Simulate waves after the last prediction, with overlapping delays between groups.
+    position = pd.RangeIndex(len(feedback))
+    delay_days = position // 25 + 3 - position % 3
+    replay_end = pd.to_datetime([record["timestamp_utc"] for record in logged],
+                                format="ISO8601", utc=True).max().ceil("s")
+    feedback["revealed_at_utc"] = replay_end + pd.to_timedelta(delay_days, unit="D")
+    feedback["source"] = "replay_simulation"
     feedback[["prediction_id", "actual_price_usd", "revealed_at_utc", "source"]].to_csv(
         args.output / "feedback.csv", index=False)
     report = ROOT / "reports/monitoring"

@@ -1,5 +1,5 @@
-batch,status,n_labelled,MAE_USD,RMSE_USD,coverage_pct
-normal_1,ok,106,16788.29,26847.91,95.28
-normal_2,ok,106,16433.1,25459.1,90.57
-shift_1,review_retraining,70,19143.32,30604.32,94.29
-shift_2,review_retraining,70,19845.35,29817.43,87.14
+batch,status,n_labelled,MAE_USD,RMSE_USD,coverage_pct,MAPE_pct,mean_actual_price_usd
+normal_1,ok,106,16788.29,26847.91,95.28,10.75,172512.2
+normal_2,ok,106,16433.1,25459.1,90.57,10.0,176020.92
+shift_1,review_retraining,70,19143.32,30604.32,94.29,9.57,196764.89
+shift_2,review_retraining,70,19845.35,29817.43,87.14,9.34,209059.89

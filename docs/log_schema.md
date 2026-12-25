@@ -21,5 +21,13 @@ No personal data is stored.
 
 ## feedback.csv (delayed actual prices)
 
-`prediction_id`, `actual_price_usd`; the replay also writes `revealed_at_utc` and `source`.
-Unknown IDs, non-positive prices and conflicting prices are rejected; repeated rows count once.
+`prediction_id`, `actual_price_usd`, and `revealed_at_utc` are required. Record the label arrival
+as an ISO 8601 timestamp after the prediction. Replay uses simulated arrival times and adds
+`source=replay_simulation`.
+
+Unknown IDs, invalid prices, missing or invalid timestamps, and feedback timestamped at or before
+the prediction are excluded. If valid feedback repeats the same price, keep its earliest arrival.
+If valid feedback disagrees on price for the same ID, exclude that ID from error metrics.
+
+Keep feedback and row-level logs in `data/monitoring/`. Publish only aggregate metrics and
+label-free evidence from `reports/monitoring/`.

@@ -18,7 +18,9 @@ class TestMonitoring(unittest.TestCase):
     def batch(self, rows, name, start):
         frame = rows.reset_index(drop=True).copy()
         frame["prediction_id"] = [f"{name}-{i}" for i in range(len(frame))]
-        frame["timestamp_utc"] = [f"{start}-{i:05d}" for i in range(len(frame))]
+        frame["timestamp_utc"] = pd.date_range(
+            f"2026-01-{start:02d}", periods=len(frame), freq="s", tz="UTC"
+        ).astype(str).str.replace(" ", "T")
         frame["batch"] = name
         frame["model_version"] = "1.0.0"
         frame["estimated_price"] = 100000.0
@@ -26,7 +28,11 @@ class TestMonitoring(unittest.TestCase):
         return frame
 
     def feedback(self, predictions, actual):
-        return pd.DataFrame({"prediction_id": predictions["prediction_id"], "actual_price_usd": actual})
+        return pd.DataFrame({
+            "prediction_id": predictions["prediction_id"],
+            "actual_price_usd": actual,
+            "revealed_at_utc": pd.date_range("2026-02-01", periods=len(predictions), freq="s", tz="UTC"),
+        })
 
     def test_stable_batches_do_not_fire(self):
         rows = self.reference.sample(120, random_state=1)
@@ -61,24 +67,55 @@ class TestMonitoring(unittest.TestCase):
         feedback = pd.DataFrame({
             "prediction_id": ["a-0", "a-0", "a-1", "a-1", "a-2", "zzz"],
             "actual_price_usd": [1, 1, 1, 2, -5, 1],
+            "revealed_at_utc": ["2026-02-02T00:00:00Z", *["2026-02-01T00:00:00Z"] * 5],
         })
         matched, rejected = monitor.match_feedback(data, feedback)
         self.assertEqual(matched["prediction_id"].tolist(), ["a-0"])
-        self.assertEqual(rejected, {"unknown_id": 1, "invalid_price": 1, "duplicate": 1, "conflicting": 2})
+        self.assertEqual(matched["revealed_at_utc"].iloc[0], pd.Timestamp("2026-02-01T00:00:00Z"))
+        self.assertEqual(rejected, {"unknown_id": 1, "invalid_price": 1, "invalid_timestamp": 0,
+                                    "duplicate": 1, "conflicting": 2})
 
-    def test_evidence_keeps_unlabelled_predictions(self):
-        data = self.batch(self.reference.head(3), "a", 1)
-        table = monitor.evidence_table(data, self.feedback(data.head(2), 100000))
-        self.assertEqual(len(table), 3)
-        self.assertEqual(int(table["actual_price_usd"].isna().sum()), 1)
+    def test_feedback_requires_a_timestamp_after_prediction(self):
+        data = self.batch(self.reference.head(5), "a", 1)
+        feedback = self.feedback(data, 100000)
+        feedback["revealed_at_utc"] = [
+            "2025-12-31T23:59:59Z",
+            "2026-01-01T07:00:01+07:00",
+            "invalid",
+            None,
+            "2025-12-31T19:00:05-05:00",
+        ]
+        matched, rejected = monitor.match_feedback(data, feedback)
+        self.assertEqual(matched["prediction_id"].tolist(), ["a-4"])
+        self.assertEqual(rejected["invalid_timestamp"], 4)
+        matched, rejected = monitor.match_feedback(data, feedback.drop(columns="revealed_at_utc"))
+        self.assertTrue(matched.empty)
+        self.assertEqual(rejected["invalid_timestamp"], 5)
 
     def test_rolling_series_uses_only_labelled_window(self):
         data = self.batch(self.reference.head(7), "a", 1)
-        table = monitor.evidence_table(data, self.feedback(data.head(6), [101000] * 3 + [103000] * 3))
-        series = monitor.rolling_series(table, window=3)
+        feedback = self.feedback(data.head(6), [101000] * 3 + [103000] * 3)
+        matched, _ = monitor.match_feedback(data, feedback)
+        series = monitor.rolling_series(matched, window=3)
         self.assertEqual(series["n_labels"].tolist(), [3, 4, 5, 6])
         self.assertEqual(series["MAE_USD"].iloc[0], 1000)
         self.assertEqual(series["MAE_USD"].iloc[-1], 3000)
+
+    def test_rolling_window_follows_feedback_waves(self):
+        data = self.batch(self.reference.head(100), "a", 1)
+        feedback = self.feedback(data, [103000] * 50 + [101000] * 50)
+        feedback["revealed_at_utc"] = ["2026-02-02T00:00:00Z"] * 50 + ["2026-02-01T00:00:00Z"] * 50
+
+        matched, _ = monitor.match_feedback(data, feedback)
+        series = monitor.rolling_series(matched)
+        self.assertEqual(series["n_labels"].tolist(), [50, 100])
+        self.assertEqual(series["MAE_USD"].tolist(), [1000, 3000])
+        self.assertEqual(series["RMSE_USD"].tolist(), [1000, 3000])
+        self.assertEqual(series["revealed_at_utc"].dt.day.tolist(), [1, 2])
+
+        result = monitor.analyse(data, feedback, self.reference, BASELINE)
+        self.assertEqual(result["rolling"]["MAE_USD"], 3000)
+        self.assertEqual(len(result["rolling"]["alerts"]), 2)
 
     def test_invalid_rate_alert(self):
         data = self.batch(self.reference.head(10), "a", 1)

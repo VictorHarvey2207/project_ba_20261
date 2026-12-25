@@ -14,5 +14,6 @@ venv/
 .ipynb_checkpoints/
 data/raw/
 data/monitoring/
+/reports/monitoring/prediction_export.csv
 *.log
 ~$*

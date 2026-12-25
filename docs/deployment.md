@@ -24,4 +24,6 @@ python -m src.replay --url https://<service>.onrender.com
 python -m src.monitor
 ```
 
-Commit `reports/smoke_test.md` and `reports/monitoring/`. The replay labels are a simulation.
+Commit the smoke test, replay manifest and aggregate monitoring reports. Keep the replay feedback
+and prediction logs in the ignored `data/monitoring/` directory. Replay uses historical prices and
+simulates the times at which they become available.
