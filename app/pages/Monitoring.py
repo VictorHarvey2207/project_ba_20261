@@ -63,8 +63,12 @@ st.dataframe(pd.DataFrame([
 
 st.subheader("Feature drift (PSI)")
 psi = pd.DataFrame({b["batch"]: {r["feature"]: r["psi"] for r in b["drift"]} for b in batches})
-st.dataframe(psi)
-st.caption(
-    f"Alert at PSI ≥ {summary['policy']['psi_alert']} on key features. ReferenceYear, ReferenceMonth, "
-    "LocalInterestRate and distances are shown for context only."
-)
+key_features = [row["feature"] for row in batches[0]["drift"] if row["key_feature"]]
+st.dataframe(psi.loc[key_features])
+st.caption(f"Alert at PSI ≥ {summary['policy']['psi_alert']}.")
+with st.expander("Context features (never trigger an alert)"):
+    st.caption(
+        "Calendar fields differ by construction because replay is later than training; "
+        "interest rate and distances are simulated."
+    )
+    st.dataframe(psi.drop(index=key_features))

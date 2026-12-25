@@ -132,9 +132,11 @@ if submitted:
             st.info("The asking price is within the estimated range.")
         st.caption("This compares the asking price with the range. It is not advice on the best price to ask.")
     for message in result["warnings"]:
-        st.warning(message)
+        # The panel below already lists the simulated values.
+        if not (result["derived_context"] and message.startswith("Some context values are simulated")):
+            st.warning(message)
     if result["derived_context"]:
-        with st.expander("Simulated values used in this estimate", expanded=True):
+        with st.expander("Simulated values used in this estimate (not measured for this property)"):
             for name in result["derived_context"]:
                 if name in SIMULATED:
                     text, suffix = SIMULATED[name]
