@@ -32,6 +32,9 @@ streamlit run app/Home.py              # Monitoring page is in the sidebar
 | Same key feature | 0.25 or more in two consecutive batches | Review retraining |
 | Invalid request rate | above 5% | Check the client and form |
 
+Missing required inputs are rejected by the API, so they count in the invalid request rate and have
+no separate trigger.
+
 Too few rows or labels gives N/A. An alert starts a diagnosis; nothing retrains automatically.
 If retraining is approved: build a new versioned model, recalibrate the interval, evaluate on data not
 used for selection, and compare with the current version before replacing it.

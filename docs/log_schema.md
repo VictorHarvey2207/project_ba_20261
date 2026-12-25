@@ -29,5 +29,18 @@ Unknown IDs, invalid prices, missing or invalid timestamps, and feedback timesta
 the prediction are excluded. If valid feedback repeats the same price, keep its earliest arrival.
 If valid feedback disagrees on price for the same ID, exclude that ID from error metrics.
 
+## Exporting logs from the deployed API
+
+Each accepted prediction is also printed to the service log as `PREDICTION_LOG {json}`. Copy those
+lines from the Render Logs page into a file, then rebuild the JSON Lines file and run the monitor:
+
+```bash
+grep -o 'PREDICTION_LOG .*' render.log | cut -d' ' -f2- > data/monitoring/prediction_logs.jsonl
+python -m src.monitor
+```
+
+Render keeps service logs for a limited time, so export them regularly. Rejected requests are only
+counted in the local file.
+
 Keep feedback and row-level logs in `data/monitoring/`. Publish only aggregate metrics and
 label-free evidence from `reports/monitoring/`.

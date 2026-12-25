@@ -57,4 +57,6 @@ def health(request: Request):
 def predict_price(payload: PropertyRequest, request: Request):
     result = request.app.state.service.predict(payload)
     append_line(log_path(), result)
+    # Free hosting erases local files, so the same record also goes to the service log.
+    print("PREDICTION_LOG " + json.dumps(result), flush=True)
     return result

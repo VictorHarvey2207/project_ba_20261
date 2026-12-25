@@ -22,6 +22,12 @@ def money(value):
     return "N/A" if value is None else f"${value:,.0f}"
 
 
+st.caption(
+    f"Model {', '.join(summary['model_versions'])} · invalid requests {summary['n_invalid_requests']} "
+    f"({summary['invalid_rate']:.1%}) · batches `normal_*`: reserved homes in date order; "
+    "`shift_*`: the largest of those homes, to simulate drift."
+)
+
 columns = st.columns(4)
 columns[0].metric("Predictions", summary["n_predictions"])
 columns[1].metric("Rolling MAE", money(rolling["MAE_USD"]), help=f"Baseline {money(summary['baseline']['MAE_USD'])}")
