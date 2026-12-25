@@ -25,6 +25,10 @@ Error states: API unreachable, invalid input (field and reason), other API error
 Areas keep their physical size when the unit changes. After an estimate, the page lists the simulated
 context values that were used. Neighborhoods show full names; API codes are unchanged.
 
+## Insights page (`app/pages/Insights.py`)
+
+Median price by neighborhood, building type and house age (with sample sizes), and permutation importance.
+
 ## Monitoring page (`app/pages/Monitoring.py`)
 
 Model version, invalid-request rate, scenario note, counts, rolling MAE/RMSE/coverage and chart, alerts, batch table, PSI table. Shows the last committed report.

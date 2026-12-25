@@ -3,18 +3,8 @@ import os
 
 import requests
 import streamlit as st
+from names import NEIGHBORHOODS
 
-NEIGHBORHOODS = {
-    "Blmngtn": "Bloomington Heights", "Blueste": "Bluestem", "BrDale": "Briardale",
-    "BrkSide": "Brookside", "ClearCr": "Clear Creek", "CollgCr": "College Creek",
-    "Crawfor": "Crawford", "Edwards": "Edwards", "Gilbert": "Gilbert",
-    "IDOTRR": "Iowa DOT and Rail Road", "MeadowV": "Meadow Village", "Mitchel": "Mitchell",
-    "NAmes": "North Ames", "NPkVill": "Northpark Villa", "NWAmes": "Northwest Ames",
-    "NoRidge": "Northridge", "NridgHt": "Northridge Heights", "OldTown": "Old Town",
-    "SWISU": "South and West of Iowa State University", "Sawyer": "Sawyer",
-    "SawyerW": "Sawyer West", "Somerst": "Somerset", "StoneBr": "Stone Brook",
-    "Timber": "Timberland", "Veenker": "Veenker",
-}
 BUILDING_TYPES = {
     "Single-family": "1Fam", "Two-family conversion": "2fmCon", "Duplex": "Duplx",
     "Townhouse (end unit)": "TwnhsE", "Townhouse (inside unit)": "TwnhsI",

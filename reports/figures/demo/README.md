@@ -11,4 +11,5 @@
 | `04-demo-canh-bao-ngoai-pham-vi.png` | Cảnh báo diện tích ngoài phạm vi huấn luyện |
 | `05-demo-loi-nhap-lieu.png` | Từ chối dữ liệu không hợp lệ |
 | `06-monitoring.png` | Sai số theo thời gian nhận giá và độ lệch dữ liệu (replay mô phỏng) |
+| `08-market-insights.png` | Giá theo khu vực, loại nhà, tuổi nhà và yếu tố ảnh hưởng giá |
 | `07-api-tren-render.jpg` | Tài liệu API trên Render |

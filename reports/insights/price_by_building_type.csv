@@ -1,0 +1,6 @@
+building_type,homes,median_price,lower_quartile,upper_quartile
+Duplex,25,135960.0,118000.0,145900.0
+Single-family,730,167700.0,130500.0,221375.0
+Townhouse (end unit),75,171900.0,143875.0,202500.0
+Townhouse (inside unit),25,147400.0,94500.0,172500.0
+Two-family conversion,19,127500.0,106875.0,142500.0

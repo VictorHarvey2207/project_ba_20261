@@ -9,6 +9,7 @@
 - Giao diện: https://projectba20261-hpl8mddzujoq4tw5k5rkzf.streamlit.app/
 - API: https://ames-house-price-api-auvb.onrender.com/docs (gói miễn phí, lần gọi đầu có thể chậm)
 - Báo cáo giám sát: [reports/monitoring_report.md](reports/monitoring_report.md)
+- Phân tích thị trường và yếu tố giá: [reports/insights.md](reports/insights.md)
 - Ảnh demo: [reports/figures/demo](reports/figures/demo/README.md)
 
 ## 1. Mục tiêu và phạm vi
